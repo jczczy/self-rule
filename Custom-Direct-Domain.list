@@ -1,0 +1,25 @@
+# ==========================================
+
+# Rule Set: Custom-Direct-Domain
+
+# Description: 自用直连表：其他作者规则集未收录、但需直连的域名与 IP
+# Status: Part 1 / 常用自定义追加规则
+# ==========================================
+# NAME: Custom-Direct-Domain
+# AUTHOR: JC
+# REPO: https://github.com/jczczy/self-rule
+# UPDATED: 2026-11-28 16:21:00
+# DOMAIN-SUFFIX: 1
+# DOMAIN: 0
+# USER-AGENT: 0
+# DOMAIN-KEYWORD: 0
+# IP-CIDR: 0
+# IP-CIDR6: 0
+# IP6-CIDR: 0
+# DOMAIN-WILDCARD: 0
+# TOTAL: 1
+
+# 1. Apple Media Products 数据分析端点
+DOMAIN-SUFFIX,ampaeservices.com
+
+# ==========================================
