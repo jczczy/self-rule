@@ -18,6 +18,19 @@ sniffer:
         - 443
   skip-domain:
     - +.push.apple.com
+  skip-dst-address:
+    - 91.105.192.0/23
+    - 91.108.4.0/22
+    - 91.108.8.0/21
+    - 91.108.16.0/21
+    - 91.108.56.0/22
+    - 95.161.64.0/20
+    - 149.154.160.0/20
+    - 185.76.151.0/24
+    - 2001:67c:4e8::/48
+    - 2001:b28:f23c::/47
+    - 2001:b28:f23f::/48
+    - 2a0a:f280:203::/48
 
 # 2. TUN 虚拟网卡核心配置（已移除被接管的 stack）
 tun:
@@ -53,7 +66,10 @@ profile:
   store-selected: true
   store-fake-ip: true
 geo-auto-update: true
-geo-update-interval: 12
+geo-update-interval: 8
+lgbm-auto-update: false
+lgbm-update-interval: 72
+lgbm-url: ""
 geodata-mode: false
 geox-url:
   geoip: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip-lite.dat
@@ -71,26 +87,47 @@ geox-url:
 # unified-delay: true                     # 5. unified-delay
 # tun:
 #   stack: mixed                          # 6. tun.stack (已被应用接管)
-# dns:
-#   ipv6: false                           # 7. dns.ipv6
-#   fake-ip-range: 198.18.0.1/16
-#   use-system-hosts: false               # 8. dns.use-system-hosts
-#   nameserver:                           # 9. dns.nameserver
-#     - https://120.53.53.53/dns-query
-#     - https://223.5.5.5/dns-query
-#   proxy-server-nameserver:              # 10. dns.proxy-server-nameserver
-#     - https://120.53.53.53/dns-query
-#     - https://223.5.5.5/dns-query
-#   direct-nameserver: []                 # 11. dns.direct-nameserver
-#   fake-ip-filter:                       # 12. dns.fake-ip-filter
-#     - +.lan
-#     - +.local
-#     - time.*.com
-#     - ntp.*.com
-#     - +.market.xiaomi.com
+# 注：dns 已移入上方正式 dns: 段
 
 
 
+
+# DNS（Verge 里 DNS 由应用设置接管，此段仅作备忘/兜底，实际不生效）
+dns:
+  enable: true
+  ipv6: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - +.lan
+    - +.local
+    - time.*.com
+    - ntp.*.com
+    - +.market.xiaomi.com
+  use-hosts: false
+  use-system-hosts: false
+  respect-rules: true
+  default-nameserver:
+    - tls://223.5.5.5
+  nameserver:
+    - https://120.53.53.53/dns-query
+    - https://223.5.5.5/dns-query
+  proxy-server-nameserver:
+    - https://120.53.53.53/dns-query
+    - https://223.5.5.5/dns-query
+  direct-nameserver: []
+  fallback: []
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+      - 0.0.0.0/32
+    domain:
+      - +.google.com
+      - +.facebook.com
+      - +.youtube.com
+  fake-ip-filter-mode: blacklist
 
 proxy-groups:
   - name: ⚖️ 轮询
@@ -595,6 +632,7 @@ proxy-groups:
       - 美国(故障转移)
       - 韩国节点
       - 专线节点
+      - 手动切换
       - 香港(负载轮询)
       - 日本(负载轮询)
       - 狮城(负载轮询)
@@ -667,6 +705,7 @@ proxy-groups:
       - 美国(故障转移)
       - 韩国节点
       - 专线节点
+      - 手动切换
       - 香港(负载轮询)
       - 日本(负载轮询)
       - 狮城(负载轮询)
