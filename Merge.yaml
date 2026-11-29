@@ -1434,25 +1434,25 @@ rule-providers:
     type: http
     behavior: ipcidr  # 必须声明为 ipcidr，代表纯 IP 网段列表
     url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaIPs/ChinaIPs.yaml"
-    path: ./rules/ChinaIPs.yaml
+    path: ./ruleset/ChinaIPs.yaml
     interval: 86400
   Custom-Proxy:
-    url: https://raw.githubusercontent.com/jczczy/self-rule/heads/main/Custom-Proxy.list
-    path: ./rules/Custom-Proxy.list
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Custom-Proxy.list
+    path: ./ruleset/Custom-Proxy.list
     behavior: classical
     interval: 86400
     format: text
     type: http
   FC2:
-    url: https://raw.githubusercontent.com/jczczy/self-rule/heads/main/FC2.list
-    path: ./rules/FC2.list
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/FC2.list
+    path: ./ruleset/FC2.list
     behavior: classical
     interval: 86400
     format: text
     type: http
   Custom-AdBlock:
     url: https://raw.githubusercontent.com/jczczy/self-rule/main/Custom-AdBlock.list
-    path: ./rules/Custom-AdBlock.list
+    path: ./ruleset/Custom-AdBlock.list
     behavior: classical
     interval: 86400
     format: text
@@ -1463,7 +1463,7 @@ rules:
   - GEOIP,LAN,DIRECT
   - IP-CIDR,113.29.230.78/32,DIRECT  # 把这个具体的 IP 锁死在最顶部直连
 #  - IP-CIDR,113.29.0.0/16,DIRECT     # 顺便把整个联通子网也锁死在直连
-  - DOMAIN-SUFFIX,google.com,油管视频
+
   # 补充国内 Speedtest 测速及常用国内测试域名直连
   - DOMAIN-SUFFIX,mhlnf.cn,狮城(故障转移)
   - DOMAIN-SUFFIX,speedtest.cn,DIRECT
@@ -1497,7 +1497,7 @@ rules:
   # Chrome浏览器更新域名
   - DOMAIN-SUFFIX,dl.google.com,电报消息
   - DOMAIN-SUFFIX,edgedl.me.gvt1.com,电报消息
-  
+
   # 自定义手动切换与代理白名单
   - DOMAIN-SUFFIX,falcosafe.top,节点选择
   - DOMAIN-KEYWORD,xingcloud,手动切换
@@ -1563,7 +1563,6 @@ rules:
   # 4. 标准服务规则集与 GitHub (GitHub 提前优化)
   # --------------------------------------------------
   - "RULE-SET,GitHub,GitHub"
-  - DOMAIN-KEYWORD,google,油管视频
   - DOMAIN,alt1-mtalk.google.com,油管视频
   - DOMAIN,alt2-mtalk.google.com,油管视频
   - DOMAIN,alt3-mtalk.google.com,油管视频
@@ -1610,6 +1609,8 @@ rules:
   - "RULE-SET,FC2,FC2"
   - "RULE-SET,GoogleFCM,谷歌FCM"
   - "RULE-SET,GoogleCN,全球直连"
+  - DOMAIN-SUFFIX,google.com,油管视频
+  - DOMAIN-KEYWORD,google,油管视频
   - "RULE-SET,SteamCN,全球直连"
   - "RULE-SET,Bing,微软Bing"
   - "RULE-SET,OneDrive,微软云盘"
