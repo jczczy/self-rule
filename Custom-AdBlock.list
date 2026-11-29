@@ -1,0 +1,10 @@
+# NAME: Custom-AdBlock
+# AUTHOR: JC
+# REPO: https://github.com/jczczy/self-rule
+# UPDATED: 2026-11-29 22:38:00
+# DESCRIPTION: 自用广告拦截表
+# DOMAIN-SUFFIX: 3
+# TOTAL: 3
+DOMAIN-SUFFIX,googletagmanager.com
+DOMAIN-SUFFIX,googletagservices.com
+DOMAIN-SUFFIX,2mdn.net
