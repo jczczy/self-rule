@@ -1152,7 +1152,7 @@ rule-providers:
     format: text
     type: http
   TikTok:
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/TikTok/TikTok.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.list
     path: ./ruleset/TikTok.list
     behavior: classical
     interval: 86400
@@ -1350,7 +1350,7 @@ rule-providers:
     format: text
     type: http
   ChinaDomain:
-    url: https://raw.githubusercontent.com/jczczy/self-rule/heads/main/ChinaDomain.list
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/ChinaDomain.list
     #https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list
     path: ./ruleset/ChinaDomain.list
     behavior: classical
@@ -1422,14 +1422,14 @@ rule-providers:
     format: text
     type: http
   Speedtest_DNSTest:
-    url: https://raw.githubusercontent.com/jczczy/self-rule/heads/main/Speedtest_DNSTest.list
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Speedtest_DNSTest.list
     path: ./ruleset/Speedtest_DNSTest.list
     behavior: classical
     interval: 86400
     format: text
     type: http
   NetDisk_Download:
-    url: https://raw.githubusercontent.com/jczczy/self-rule/heads/main/NetDisk_Download.list
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/NetDisk_Download.list
     path: ./ruleset/NetDisk_Download.list
     behavior: classical
     interval: 86400
@@ -1498,7 +1498,6 @@ rules:
   - DOMAIN-SUFFIX,coreldrawchina.com,REJECT
   - DOMAIN-SUFFIX,teracloud.jp,teracloud
   - DOMAIN-SUFFIX,infini-cloud.net,teracloud
-  - DOMAIN,kurio.infini-cloud.net,teracloud
   - DOMAIN-SUFFIX,dmm.co.jp,FANZA
 
 
@@ -1655,16 +1654,3 @@ rules:
   # --------------------------------------------------
   - "RULE-SET,ProxyGFWlist,节点选择"
   - "MATCH,漏网之鱼"
-#  - DOMAIN-SUFFIX,jdbstatic.com,Javporn
-#  - DOMAIN-SUFFIX,javdb.com,Javporn
-#  - DOMAIN-SUFFIX,javbus.com,Javporn
-#  - DOMAIN-SUFFIX,javcdn.cc,Javporn
-#  - DOMAIN-SUFFIX,javbus22.com,Javporn
-#  - DOMAIN-SUFFIX,jav.app,Javporn
-#  - DOMAIN-SUFFIX,javdb.com,Javporn
-#  - DOMAIN-SUFFIX,jdbimgs.com,Javporn
-#  - DOMAIN-SUFFIX,jdbstatic.com,Javporn
-#  - DOMAIN-SUFFIX,javcc.cc,Javporn
-#  - DOMAIN-SUFFIX,javcc.com,Javporn
-#  - DOMAIN-REGEX,javbus\d+\.com$,Javporn
-#  - DOMAIN-REGEX,javdb\d+\.com$,Javporn
