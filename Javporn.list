@@ -308,8 +308,7 @@ DOMAIN-SUFFIX,juzi-js.shop
 DOMAIN-SUFFIX,juzige.xyz
 
   # 正则匹配数字镜像站
-URL-REGEX,javbus\d+\.com$
-URL-REGEX,javdb\d+\.com$
-URL-REGEX,javcc\d+\.com$
-URL-REGEX,missav\d*\.(com|ai|live|uno|vip|ws|app|net|org|site|co|tech|tv|online|xyz)$
-#  URL-REGEX,^javcc\d+\.com$
+DOMAIN-REGEX,javbus\d+\.com$
+DOMAIN-REGEX,javdb\d+\.com$
+DOMAIN-REGEX,javcc\d+\.com$
+DOMAIN-REGEX,missav\d*\.(com|ai|live|uno|vip|ws|app|net|org|site|co|tech|tv|online|xyz)$
