@@ -605,7 +605,6 @@ proxy-groups:
       - 美国(故障转移)
       - 韩国节点
       - 专线节点
-      - 手动切换
       - 香港(负载轮询)
       - 日本(负载轮询)
       - 狮城(负载轮询)
@@ -685,7 +684,6 @@ proxy-groups:
       - 美国(故障转移)
       - 韩国节点
       - 专线节点
-      - 手动切换
       - 香港(负载轮询)
       - 日本(负载轮询)
       - 狮城(负载轮询)
@@ -1135,7 +1133,7 @@ proxy-groups:
     interval: 300
     lazy: true
     tolerance: 50
-  - name: 原生 流媒体节点
+  - name: 原生or流媒体
     icon: https://media.npr.org/assets/img/2024/01/31/lk_streaming-services_grid1_wide-de87c91fae6166c4363c65d50062c9a83d95dbc3.png
     include-all: true
     filter: (?i)原生|流媒体
@@ -1606,8 +1604,8 @@ rules:
   - "RULE-SET,Facebook,Facebook"
   - "RULE-SET,Instagram,Instagram"
   - "RULE-SET,TikTok,TikTok"
-  - "RULE-SET,Twitter,推特"
   - "RULE-SET,AIHub,AIHub"
+  - "RULE-SET,Twitter,推特"
   - "RULE-SET,NetEaseMusic,网易音乐"
   - "RULE-SET,Epic,游戏平台"
   - "RULE-SET,Origin,游戏平台"
