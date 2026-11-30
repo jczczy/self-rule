@@ -939,6 +939,7 @@ proxy-groups:
     filter: (?i)(AU|AUS|Australia|AUSTRALIA|澳大利亚|澳洲|澳大利亞|悉尼|Sydney|墨尔本|Melbourne|布里斯班|Brisbane|珀斯|Perth)
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
 
   - name: 澳大利亚(延迟优选)
@@ -946,6 +947,7 @@ proxy-groups:
     type: url-test
     url: https://www.google.com/generate_204
     interval: 300
+    lazy: true
     tolerance: 50
     include-all: true
     filter: (?i)(AU|AUS|Australia|AUSTRALIA|澳大利亚|澳洲|澳大利亞|悉尼|Sydney|墨尔本|Melbourne|布里斯班|Brisbane|珀斯|Perth)
@@ -955,6 +957,7 @@ proxy-groups:
     type: fallback
     url: https://www.google.com/generate_204
     interval: 300
+    lazy: true
     include-all: true
     filter: (?i)(AU|AUS|Australia|AUSTRALIA|澳大利亚|澳洲|澳大利亞|悉尼|Sydney|墨尔本|Melbourne|布里斯班|Brisbane|珀斯|Perth)
 
@@ -963,6 +966,7 @@ proxy-groups:
     type: load-balance
     url: https://www.google.com/generate_204
     interval: 300
+    lazy: true
     strategy: round-robin
     include-all: true
     filter: (?i)(AU|AUS|Australia|AUSTRALIA|澳大利亚|澳洲|澳大利亞|悉尼|Sydney|墨尔本|Melbourne|布里斯班|Brisbane|珀斯|Perth)
@@ -972,6 +976,7 @@ proxy-groups:
     type: load-balance
     url: https://www.google.com/generate_204
     interval: 300
+    lazy: true
     strategy: consistent-hashing
     include-all: true
     filter: (?i)(AU|AUS|Australia|AUSTRALIA|澳大利亚|澳洲|澳大利亞|悉尼|Sydney|墨尔本|Melbourne|布里斯班|Brisbane|珀斯|Perth)
@@ -983,6 +988,7 @@ proxy-groups:
     type: url-test
     url: https://www.google.com/generate_204
     interval: 300
+    lazy: true
     tolerance: 50
 
   - name: 新西兰(延迟优选)
@@ -990,6 +996,7 @@ proxy-groups:
     type: url-test
     url: https://www.google.com/generate_204
     interval: 300
+    lazy: true
     tolerance: 50
     include-all: true
     filter: (?i)(NZ|NZL|NewZealand|New_Zealand|New%20Zealand|新西兰|紐西蘭|奥克兰|Auckland|惠灵顿|Wellington|基督城|Christchurch)
@@ -999,6 +1006,7 @@ proxy-groups:
     type: fallback
     url: https://www.google.com/generate_204
     interval: 300
+    lazy: true
     include-all: true
     filter: (?i)(NZ|NZL|NewZealand|New_Zealand|New%20Zealand|新西兰|紐西蘭|奥克兰|Auckland|惠灵顿|Wellington|基督城|Christchurch)
 
@@ -1007,6 +1015,7 @@ proxy-groups:
     type: load-balance
     url: https://www.google.com/generate_204
     interval: 300
+    lazy: true
     strategy: round-robin
     include-all: true
     filter: (?i)(NZ|NZL|NewZealand|New_Zealand|New%20Zealand|新西兰|紐西蘭|奥克兰|Auckland|惠灵顿|Wellington|基督城|Christchurch)
@@ -1016,6 +1025,7 @@ proxy-groups:
     type: load-balance
     url: https://www.google.com/generate_204
     interval: 300
+    lazy: true
     strategy: consistent-hashing
     include-all: true
     filter: (?i)(NZ|NZL|NewZealand|New_Zealand|New%20Zealand|新西兰|紐西蘭|奥克兰|Auckland|惠灵顿|Wellington|基督城|Christchurch)
@@ -1026,6 +1036,7 @@ proxy-groups:
     filter: (?i)印度|🇮🇳|IN|India
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
   - name: 英国节点
     icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
@@ -1033,6 +1044,7 @@ proxy-groups:
     filter: 英国|GB|🇬🇧|英國|UK|U K|uk|u k|大不列颠|Great Britain|伦敦|London
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
   - name: 加拿大节点
     icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Canada.png
@@ -1040,6 +1052,7 @@ proxy-groups:
     filter: (?i)加拿大|CA|🇨🇦|Canada|ca|CANADA|canada|C A|多伦多|多倫多|Toronto|温哥华|溫哥華|Vancouver|渥太华|渥太華|Ottawa
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
 
   - name: 泰国节点
@@ -1048,6 +1061,7 @@ proxy-groups:
     filter: (?i)泰国|TH|🇹🇭|THA|th|T H|泰國
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
   - name: 越南节点
     icon: https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Flag_of_Vietnam.svg/1920px-Flag_of_Vietnam.svg.png
@@ -1055,6 +1069,7 @@ proxy-groups:
     filter: (?i)越南|VN|🇻🇳|vn|V N
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
   - name: 土耳其节点
     icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Turkey.png
@@ -1062,6 +1077,7 @@ proxy-groups:
     filter: (?i)土耳其|TURKEY|Turkey|turkey|伊斯坦布尔|安塔利亚|安卡拉
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
   - name: 俄罗斯节点
     icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Russia.png
@@ -1069,6 +1085,7 @@ proxy-groups:
     filter: (?i)俄罗斯|RU|🇷🇺|Russia|russia|俄羅斯|莫斯科|Moscow
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
   - name: 乌克兰节点
     icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Ukraine.png
@@ -1076,6 +1093,7 @@ proxy-groups:
     filter: (?i)乌克兰|UA|🇺🇦|Ukraine|ukraine|烏克蘭|基辅|Kyiv
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
   - name: 德国节点
     icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Germany.png
@@ -1083,6 +1101,7 @@ proxy-groups:
     filter: (?i)德国|DE|🇩🇪|BRD|D E|FRG|Germany|德國|柏林|Berlin|汉堡|Hamburg|慕尼黑|Munich|法兰克福|Frankfurt|科隆|Cologne|汉诺威|Hannover|不来梅|Bremen|斯图加特|Stuttgart|多特蒙德|Dortmund|德累斯顿|Dresden|杜塞尔多夫|Dusseldorf|纽伦堡|Nuremberg|Nürnberg
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
   - name: 法国节点
     icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/France.png
@@ -1090,6 +1109,7 @@ proxy-groups:
     filter: (?i)法国|🇫🇷|France|france|法國|French|巴黎|Paris|马赛|Marseille|波尔多|Bordeaux
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
   - name: 专线节点
     icon: https://em-content.zobj.net/source/google/313/bullet-train_1f685.png
@@ -1097,6 +1117,7 @@ proxy-groups:
     filter: (?i)专线|深港|中港|IEPL|IPLC|專線|專綫
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
   - name: 原生 流媒体节点
     icon: https://media.npr.org/assets/img/2024/01/31/lk_streaming-services_grid1_wide-de87c91fae6166c4363c65d50062c9a83d95dbc3.png
@@ -1104,6 +1125,7 @@ proxy-groups:
     filter: (?i)原生|流媒体
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
   - name: 其他国家节点
     icon: https://www.pngplay.com/wp-content/uploads/10/United-Nations-Flag-Transparent-PNG.png
@@ -1111,13 +1133,14 @@ proxy-groups:
     filter: (?i)马来西亚|菲律宾|印度尼西亚|尼日利亚|巴西|意大利|瑞典|荷兰|西班牙|冰岛
     type: url-test
     interval: 300
+    lazy: true
     tolerance: 50
   - name: 奈飞节点
     icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflix.png
     include-all: true
     filter: (?i)NF|奈飞|解锁|Netflix|NETFLIX|Media
     type: select
-
+    lazy: true
 
 rule-providers:
   GitHub:
