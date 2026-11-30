@@ -1414,6 +1414,13 @@ rule-providers:
     #interval: 86400
     #format: text
     #type: http
+  Twitter:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Twitter.list
+    path: ./ruleset/Twitter.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
   Facebook:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Facebook.list
     path: ./ruleset/Facebook.list
@@ -1603,6 +1610,8 @@ rules:
   - "RULE-SET,Telegram,电报消息"
   - "RULE-SET,Facebook,Facebook"
   - "RULE-SET,Instagram,Instagram"
+  - "RULE-SET,TikTok,TikTok"
+  - "RULE-SET,Twitter,推特"
   - "RULE-SET,OpenAi,OpenAi"
   - "RULE-SET,NetEaseMusic,网易音乐"
   - "RULE-SET,Epic,游戏平台"
