@@ -1,0 +1,48 @@
+# NAME: ChatGPT
+# AUTHOR: JC
+# REPO: https://github.com/jczczy/self-rule
+# UPDATED: 2026-11-30
+# SOURCE: 仓库 AI.list 的 OpenAI 区 + 37 条内联规则中未被收录的 18 条第三方域名
+# NOTE: OpenAI 区删 3 条冗余（openai.com、openaiapi-site 被 KEYWORD openai 覆盖；client-api 用更宽的 SUFFIX 替代 DOMAIN）
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 26
+# DOMAIN-KEYWORD: 1
+# IP-CIDR: 2
+# TOTAL: 31
+
+# > OpenAI / ChatGPT / Sora
+DOMAIN-SUFFIX,ai.com
+DOMAIN-SUFFIX,chat.com
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,chatgpt.livekit.cloud
+DOMAIN-SUFFIX,chatgpt.site
+DOMAIN-SUFFIX,oaifree.com
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaistatsig.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,sora.com
+DOMAIN-KEYWORD,openai
+
+# > ChatGPT 网页版第三方支撑域名（登录/验证码/支付/统计/客服，AI.list 未收录）
+DOMAIN,browser-intake-datadoghq.com
+DOMAIN,static.cloudflareinsights.com
+DOMAIN-SUFFIX,algolia.net
+DOMAIN-SUFFIX,api.statsig.com
+DOMAIN-SUFFIX,auth0.com
+DOMAIN-SUFFIX,client-api.arkoselabs.com
+DOMAIN-SUFFIX,events.statsigapi.net
+DOMAIN-SUFFIX,featuregates.org
+DOMAIN-SUFFIX,host.livekit.cloud
+DOMAIN-SUFFIX,identrust.com
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN-SUFFIX,launchdarkly.com
+DOMAIN-SUFFIX,observeit.net
+DOMAIN-SUFFIX,segment.io
+DOMAIN-SUFFIX,sentry.io
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,turn.livekit.cloud
+
+# > IP Blocks
+IP-CIDR,24.199.123.28/32,no-resolve
+IP-CIDR,64.23.132.171/32,no-resolve
