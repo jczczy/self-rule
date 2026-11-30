@@ -1187,6 +1187,13 @@ rule-providers:
     interval: 86400
     format: text
     type: http
+  Google:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Google.list
+    path: ./ruleset/Google.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
   GoogleFCM:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
     path: ./ruleset/GoogleFCM.list
@@ -1577,8 +1584,8 @@ rules:
   - "RULE-SET,GoogleFCM,谷歌FCM"
   # 国内直连：必须在 google.com 规则之前；GoogleCN.list 内含 mtalk/tools/dl，已被上面规则先命中
   - "RULE-SET,GoogleCN,全球直连"
-  # 谷歌主站
-  - DOMAIN-SUFFIX,google.com,油管视频
+  # 谷歌全量：Google.list（自托管，含 google.com 及 684 个谷歌域名）
+  - "RULE-SET,Google,油管视频"
 
   - "RULE-SET,Custom-Proxy,节点选择"
   - "RULE-SET,LocalAreaNetwork,全球直连"
