@@ -1586,7 +1586,7 @@ rules:
   - "RULE-SET,GoogleCN,全球直连"
   # 谷歌全量：Google.list（自托管，含 google.com 及 684 个谷歌域名）
   - "RULE-SET,Google,油管视频"
-
+  - "RULE-SET,AIHub,AIHub"
   - "RULE-SET,Custom-Proxy,节点选择"
   - "RULE-SET,LocalAreaNetwork,全球直连"
   - "RULE-SET,UnBan,全球直连"
@@ -1604,7 +1604,6 @@ rules:
   - "RULE-SET,Facebook,Facebook"
   - "RULE-SET,Instagram,Instagram"
   - "RULE-SET,TikTok,TikTok"
-  - "RULE-SET,AIHub,AIHub"
   - "RULE-SET,Twitter,推特"
   - "RULE-SET,NetEaseMusic,网易音乐"
   - "RULE-SET,Epic,游戏平台"
