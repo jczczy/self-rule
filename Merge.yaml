@@ -1251,7 +1251,7 @@ rule-providers:
     format: text
     type: http
   Apple:
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Apple.list
     path: ./ruleset/Apple.list
     behavior: classical
     interval: 86400
