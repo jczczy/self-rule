@@ -1258,7 +1258,7 @@ rule-providers:
     format: text
     type: http
   Telegram:
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Telegram.list
     path: ./ruleset/Telegram.list
     behavior: classical
     interval: 86400
