@@ -1,19 +1,33 @@
 # NAME: Custom-AdBlock
 # AUTHOR: JC
 # REPO: https://github.com/jczczy/self-rule
-# UPDATED: 2026-11-29 23:15:00
+# UPDATED: 2026-12-02 12:36
 # DESCRIPTION: 自用广告拦截表
-# DOMAIN: 225
-# DOMAIN-KEYWORD: 35
-# DOMAIN-SUFFIX: 249
+# DOMAIN: 220
+# DOMAIN-KEYWORD: 34
+# DOMAIN-SUFFIX: 253
 # IP-CIDR: 5
 # IP-CIDR6: 1
-# TOTAL: 515
+# TOTAL: 513
 # 1. Google 被墙域名（统计与广告，直接拦截)
 # --------------------------------------------------
 DOMAIN-SUFFIX,googletagmanager.com
 DOMAIN-SUFFIX,googletagservices.com
 DOMAIN-SUFFIX,2mdn.net
+# clickserve.dartsearch.net — 广告点击追踪（DoubleClick）
+DOMAIN-SUFFIX,clickserve.dartsearch.net
+# settings.crashlytics.com — 域名已失效（Fabric 已退役，全球无法解析）
+DOMAIN-SUFFIX,settings.crashlytics.com
+# toolbarqueries.google.com — 服务2016年已死（Toolbar PageRank 已关闭）
+DOMAIN-SUFFIX,toolbarqueries.google.com
+# www-googletagmanager.l.google.com — GTM别名须同拦（与已拦截的 googletagmanager.com 同服务）
+DOMAIN-SUFFIX,www-googletagmanager.l.google.com
+# gtm.oasisfeng.com — GTM的CNAME，须同拦（解析到 www.googletagmanager.com）
+DOMAIN-SUFFIX,gtm.oasisfeng.com
+# app-measurement.com — Firebase Analytics 数据上报；拦截不影响正常使用
+DOMAIN-SUFFIX,app-measurement.com
+# ssl-google-analytics.l.google.com — 网站版 GA 数据收集端点；拦截不影响正常使用
+DOMAIN-SUFFIX,ssl-google-analytics.l.google.com
 # --------------------------------------------------
 # 2. 广告拦截黑洞（原覆写第 3 节）
 # --------------------------------------------------
@@ -23,28 +37,22 @@ DOMAIN-SUFFIX,a.adforcast.com
 DOMAIN-SUFFIX,impolo.com
 DOMAIN-SUFFIX,578d72001a.com
 DOMAIN-SUFFIX,wpadmngr.com
-DOMAIN-SUFFIX,cdn.tsyndicate.com
 DOMAIN-SUFFIX,youradexchange.com
 DOMAIN-SUFFIX,zprofuqkssny.com
 DOMAIN-SUFFIX,vjugz.com
 DOMAIN-SUFFIX,du0pud0sdlmzf.cloudfront.net
 DOMAIN-SUFFIX,histats.com
 DOMAIN-SUFFIX,kkjhgfds.top
-DOMAIN,25e87c0802f91cf8cgg.6uzxtlv.cn
 DOMAIN-SUFFIX,5mgrgsc.cn
-DOMAIN-SUFFIX,2700.5mgrgsc.cn
 DOMAIN-SUFFIX,6fi3bv9.cn
 DOMAIN-SUFFIX,6uzxtlv.cn
 DOMAIN-SUFFIX,xn--qrq171dxpq.com
 DOMAIN-SUFFIX,clarity.ms
-DOMAIN-SUFFIX,5e87c0802f91cf8cgg.6uzxtlv.cn
 DOMAIN-SUFFIX,popin.cc
 DOMAIN-SUFFIX,double.net
 DOMAIN-SUFFIX,spotxchange.com
-DOMAIN-SUFFIX,stat.gn01.top
 DOMAIN-SUFFIX,ad.vidverto.io
 DOMAIN-SUFFIX,googlesyndication.com
-DOMAIN-SUFFIX,pagead2.googlesyndication.com
 DOMAIN-SUFFIX,gn01.top
 DOMAIN-SUFFIX,b1sync.zemanta.com
 DOMAIN-SUFFIX,tu.xasnjafnvn.com
@@ -53,10 +61,7 @@ DOMAIN-SUFFIX,v3.fstats.xyz
 DOMAIN-SUFFIX,son-in-lawmorbid.com
 DOMAIN-SUFFIX,mc.yandex.ru
 DOMAIN-SUFFIX,amung.us
-DOMAIN-SUFFIX,widgets.amung.us
-DOMAIN-SUFFIX,s10.histats.com
 DOMAIN-SUFFIX,eyebrowscrambledlater.com
-DOMAIN-SUFFIX,a.realsrv.com
 DOMAIN-SUFFIX,media.aso1.net
 DOMAIN-SUFFIX,js.wpshsdk.com
 DOMAIN-SUFFIX,js.wpushsdk.com
@@ -169,7 +174,6 @@ DOMAIN-SUFFIX,kk.braincf.com
 DOMAIN-SUFFIX,run.haireig.com
 DOMAIN-SUFFIX,d.zxptw.cn
 DOMAIN-SUFFIX,new.xiongzhangad.com
-DOMAIN-SUFFIX,js.users.51.la
 DOMAIN-SUFFIX,maxwellsery.com
 DOMAIN-SUFFIX,annabelleabe.com
 DOMAIN-SUFFIX,jidukeji.com
@@ -235,8 +239,6 @@ DOMAIN,kmopoer.jkbuymjhp.xyz
 DOMAIN,kmef.ikjwmfeds.xyz
 DOMAIN,hnrtg.iujkegbpo.xyz
 DOMAIN-SUFFIX,tcc.qscvli.com
-DOMAIN,fg.knlk2md.cn
-DOMAIN,tg.gtlpaj.com
 DOMAIN-SUFFIX,gtlpaj.com
 DOMAIN-SUFFIX,knlk2md.cn
 DOMAIN-SUFFIX,7tad.cn
@@ -506,9 +508,7 @@ DOMAIN,ads.finance.yahoo.com
 DOMAIN,ads.yahoo.com
 DOMAIN,ads.yahoo.de
 DOMAIN,appcloud2.in.zhihu.com
-DOMAIN,mqtt.zhihu.com
 DOMAIN,sugar.zhihu.com
-DOMAIN,118.89.204.198
 DOMAIN,apppv.zol.com.cn
 DOMAIN,pvnapp.zol.com.cn
 DOMAIN-SUFFIX,ads-twitter.com
@@ -522,7 +522,19 @@ DOMAIN-SUFFIX,pompouslemonadex.com
 DOMAIN-SUFFIX,hao774.com
 DOMAIN-KEYWORD,hao774
 DOMAIN-SUFFIX,2345.com
-DOMAIN-KEYWORD,2345
+# 2345.net — 2345 公司官网；删 DOMAIN-KEYWORD,2345 后补
+DOMAIN-SUFFIX,2345.net
+# 2345.cc — 2345 看图王 / 浏览器帮助中心域名；删 DOMAIN-KEYWORD,2345 后补
+DOMAIN-SUFFIX,2345.cc
+# 注：duote.com、9991.com 如需放行，删除对应行即可
+# duote.com — 多特软件站，2345 旗下
+DOMAIN-SUFFIX,duote.com
+# 9991.com — 9991 网址大全，2345 旗下
+DOMAIN-SUFFIX,9991.com
+# 133.net — 2345 旗下
+DOMAIN-SUFFIX,133.net
+# 5599.net — 2345 旗下
+DOMAIN-SUFFIX,5599.net
 # --------------------------------------------------
 # 3. IP 段拦截
 # --------------------------------------------------
@@ -532,3 +544,31 @@ IP-CIDR,101.227.200.28/32,no-resolve
 IP-CIDR,124.192.153.42/32,no-resolve
 IP-CIDR,118.89.204.198/32,no-resolve
 IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,no-resolve
+
+# --------------------------------------------------
+# 已优化掉的冗余条目（2026-12-02，被父规则覆盖，注释留档，不生效）
+# --------------------------------------------------
+# cdn.tsyndicate.com — 被 DOMAIN-SUFFIX,tsyndicate.com 覆盖
+#DOMAIN-SUFFIX,cdn.tsyndicate.com
+# 2700.5mgrgsc.cn — 被 DOMAIN-SUFFIX,5mgrgsc.cn 覆盖
+#DOMAIN-SUFFIX,2700.5mgrgsc.cn
+# 5e87c0802f91cf8cgg.6uzxtlv.cn — 被 DOMAIN-SUFFIX,6uzxtlv.cn 覆盖
+#DOMAIN-SUFFIX,5e87c0802f91cf8cgg.6uzxtlv.cn
+# stat.gn01.top — 被 DOMAIN-SUFFIX,gn01.top 覆盖
+#DOMAIN-SUFFIX,stat.gn01.top
+# pagead2.googlesyndication.com — 被 DOMAIN-SUFFIX,googlesyndication.com 覆盖
+#DOMAIN-SUFFIX,pagead2.googlesyndication.com
+# widgets.amung.us — 被 DOMAIN-SUFFIX,amung.us 覆盖
+#DOMAIN-SUFFIX,widgets.amung.us
+# s10.histats.com — 被 DOMAIN-SUFFIX,histats.com 覆盖
+#DOMAIN-SUFFIX,s10.histats.com
+# a.realsrv.com — 被 DOMAIN-SUFFIX,realsrv.com 覆盖
+#DOMAIN-SUFFIX,a.realsrv.com
+# js.users.51.la — 被 DOMAIN-SUFFIX,51.la 覆盖
+#DOMAIN-SUFFIX,js.users.51.la
+# 25e87c0802f91cf8cgg.6uzxtlv.cn — 被 DOMAIN-SUFFIX,6uzxtlv.cn 覆盖
+#DOMAIN,25e87c0802f91cf8cgg.6uzxtlv.cn
+# fg.knlk2md.cn — 被 DOMAIN-SUFFIX,knlk2md.cn 覆盖
+#DOMAIN,fg.knlk2md.cn
+# tg.gtlpaj.com — 被 DOMAIN-SUFFIX,gtlpaj.com 覆盖
+#DOMAIN,tg.gtlpaj.com
