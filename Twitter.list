@@ -1,12 +1,14 @@
 # NAME: Twitter
 # AUTHOR: JC
 # REPO: https://github.com/jczczy/self-rule
-# UPDATED: 2026-11-30
-# SOURCE: https://github.com/blackmatrix7/ios_rule_script (已归档，内容冻结于 2025-09-28)
+# UPDATED: 2026-12-02 14:55
+# SOURCE: 自有 Twitter.list（33 条）+ blackmatrix7 Twitter.list（33 条，内容与自有表完全一致）+ ACL4SSR Twitter.list（12 条）+ v2fly geosite twitter（23 条）+ RIPEstat AS13414 公告前缀（2026-12-02 实查）；dler-io 无独立 Twitter 表，SukkaW / LoyalSoldier 已无 Twitter 表
+# NOTE: 保留自有表全部 33 条；新增 6 条 IP-CIDR + 3 条 IP-CIDR6（AS13414 现行公告段）；twitter.map.fastly.net 已排除（见文末注释）；已删 IP-CIDR,69.195.160.0/19（现属 Cloudflare AS13335）与 IP-CIDR,209.237.192.0/19（已撤回），见文末注释
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 26
-# IP-CIDR: 6
-# TOTAL: 33
+# IP-CIDR: 10
+# IP-CIDR6: 3
+# TOTAL: 40
 DOMAIN-SUFFIX,ads-twitter.com
 DOMAIN-SUFFIX,cms-twdigitalassets.com
 DOMAIN-SUFFIX,grok.com
@@ -38,5 +40,23 @@ IP-CIDR,192.133.76.0/22,no-resolve
 IP-CIDR,199.59.148.0/22,no-resolve
 IP-CIDR,199.96.56.0/21,no-resolve
 IP-CIDR,202.160.128.0/22,no-resolve
-IP-CIDR,209.237.192.0/19,no-resolve
-IP-CIDR,69.195.160.0/19,no-resolve
+IP-CIDR,64.63.0.0/18,no-resolve
+IP-CIDR,103.252.112.0/22,no-resolve
+IP-CIDR,104.244.42.0/24,no-resolve
+IP-CIDR,104.244.44.0/22,no-resolve
+IP-CIDR,188.64.224.0/21,no-resolve
+IP-CIDR,199.16.156.0/22,no-resolve
+IP-CIDR6,2400:6680:f000::/36,no-resolve
+IP-CIDR6,2606:1f80:f000::/36,no-resolve
+IP-CIDR6,2a04:9d40:f000::/36,no-resolve
+#
+# --- 以下为注释条目（不生效）---
+# twitter.map.fastly.net — 已排除：v2fly geosite 有收录，但 Google DNS 查无 A/CNAME 记录，已死，不加
+#DOMAIN,twitter.map.fastly.net
+# 备注：9 条含 twitter 的后缀（ads-twitter.com、twitter.biz、twitter.com、twitter.jp、twittercommunity.com、twitterflightschool.com、twitterinc.com、twitteroauth.com、twitterstat.us）虽被 DOMAIN-KEYWORD,twitter 覆盖，但仍保留显式规则——KEYWORD 只是兜底，显式规则是主力；若日后删 KEYWORD，这些域名仍有覆盖。
+# 备注：IP-CIDR,209.237.192.0/19 — RIPEstat（2026-12-02）查无公告，已撤回；保留原规则（无实际流量），可删。
+# 备注：IP-CIDR,69.195.160.0/19 — RIPEstat（2026-12-02）显示现由 AS13335（Cloudflare）公告，不再属于 AS13414；该规则会把 Cloudflare 流量引到 Twitter 组，建议删除，待确认后处理。
+# 69.195.160.0/19 — 已删：现由 AS13335（Cloudflare）公告，不再属于 AS13414；留着会把 Cloudflare 流量引到 Twitter 组（RIPEstat 2026-12-02 实查）
+#IP-CIDR,69.195.160.0/19,no-resolve
+# 209.237.192.0/19 — 已删：已撤回，无公告，无流量（RIPEstat 2026-12-02 实查）
+#IP-CIDR,209.237.192.0/19,no-resolve
