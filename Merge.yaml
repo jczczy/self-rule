@@ -1575,16 +1575,16 @@ rules:
 
   # ===== Google 相关（集中）=====
   # Chrome 更新包下载：必须在 UnBan 之前，否则会被 UnBan 抢去直连
-  - DOMAIN-SUFFIX,dl.google.com,电报消息
-  - DOMAIN-SUFFIX,edgedl.me.gvt1.com,电报消息
+#  - DOMAIN-SUFFIX,dl.google.com,电报消息
+#  - DOMAIN-SUFFIX,edgedl.me.gvt1.com,电报消息
   # Gemini：必须在 google.com 规则之前
   - "RULE-SET,ChatGPT,ChatGPT"
   - "RULE-SET,Gemini,Gemini"
   # FCM 推送：GoogleFCM.list 已含全部 18 个域名 + 26 个 IP，内联重复已删
   - "RULE-SET,GoogleFCM,谷歌FCM"
-  # 国内直连：必须在 google.com 规则之前；GoogleCN.list 内含 mtalk/tools/dl，已被上面规则先命中
+  # 国内直连：必须在 google.com 规则之前
   - "RULE-SET,GoogleCN,全球直连"
-  # 谷歌全量：Google.list（自托管，含 google.com 及 684 个谷歌域名）
+  # 谷歌全量：Google.list（自托管，含 google.com 及 706 个谷歌域名）
   - "RULE-SET,Google,油管视频"
   - "RULE-SET,AIHub,AIHub"
   - "RULE-SET,Custom-Proxy,节点选择"
