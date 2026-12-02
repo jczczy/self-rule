@@ -1,14 +1,15 @@
 # NAME: ChatGPT
 # AUTHOR: JC
 # REPO: https://github.com/jczczy/self-rule
-# UPDATED: 2026-11-30
-# SOURCE: 仓库 AI.list 的 OpenAI 区 + 37 条内联规则中未被收录的 18 条第三方域名
-# NOTE: OpenAI 区删 3 条冗余（openai.com、openaiapi-site 被 KEYWORD openai 覆盖；client-api 用更宽的 SUFFIX 替代 DOMAIN）
-# DOMAIN: 2
-# DOMAIN-SUFFIX: 26
+# UPDATED: 2026-12-02 14:36
+# SOURCE: 自有 ChatGPT.list（31 条）+ blackmatrix7 OpenAI.list（35 条）+ ACL4SSR OpenAi.list（17 条）+ dler-io AI Suite ChatGPT 部分 + SukkaW ai.conf / Loyalsoldier / yzcjd 核对
+# NOTE: 合并去重；被 DOMAIN-KEYWORD,openai 覆盖的 9 条移入文末注释区；DOMAIN,browser-intake-datadoghq.com 拓宽为 SUFFIX（覆盖 rum.*）；challenges.cloudflare.com 已删（Cloudflare Turnstile 共享域名，见文末注释）
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 27
 # DOMAIN-KEYWORD: 1
 # IP-CIDR: 2
-# TOTAL: 31
+# IP-ASN: 1
+# TOTAL: 32
 
 # > OpenAI / ChatGPT / Sora
 DOMAIN-SUFFIX,ai.com
@@ -24,11 +25,11 @@ DOMAIN-SUFFIX,sora.com
 DOMAIN-KEYWORD,openai
 
 # > ChatGPT 网页版第三方支撑域名（登录/验证码/支付/统计/客服，AI.list 未收录）
-DOMAIN,browser-intake-datadoghq.com
 DOMAIN,static.cloudflareinsights.com
 DOMAIN-SUFFIX,algolia.net
 DOMAIN-SUFFIX,api.statsig.com
 DOMAIN-SUFFIX,auth0.com
+DOMAIN-SUFFIX,browser-intake-datadoghq.com
 DOMAIN-SUFFIX,client-api.arkoselabs.com
 DOMAIN-SUFFIX,events.statsigapi.net
 DOMAIN-SUFFIX,featuregates.org
@@ -46,3 +47,36 @@ DOMAIN-SUFFIX,turn.livekit.cloud
 # > IP Blocks
 IP-CIDR,24.199.123.28/32,no-resolve
 IP-CIDR,64.23.132.171/32,no-resolve
+IP-ASN,20473,no-resolve
+
+# --------------------------------------------------
+# 已优化掉的冗余条目（2026-12-02，注释留档，不生效）
+# --------------------------------------------------
+# openai.com — 被 DOMAIN-KEYWORD,openai 覆盖（bm / ACL4SSR / dler-io 均有）
+#DOMAIN-SUFFIX,openai.com
+# openaiapi-site.azureedge.net — 被 DOMAIN-KEYWORD,openai 覆盖（bm / ACL4SSR / dler-io 均有）
+#DOMAIN-SUFFIX,openaiapi-site.azureedge.net
+# openai-api.arkoselabs.com — 被 DOMAIN-KEYWORD,openai 覆盖（bm）
+#DOMAIN,openai-api.arkoselabs.com
+# chat.openai.com.cdn.cloudflare.net — 被 DOMAIN-KEYWORD,openai 覆盖（bm / dler-io）
+#DOMAIN,chat.openai.com.cdn.cloudflare.net
+# openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net — 被 DOMAIN-KEYWORD,openai 覆盖（bm / dler-io）
+#DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
+# openaicomproductionae4b.blob.core.windows.net — 被 DOMAIN-KEYWORD,openai 覆盖（bm / dler-io）
+#DOMAIN,openaicomproductionae4b.blob.core.windows.net
+# production-openaicom-storage.azureedge.net — 被 DOMAIN-KEYWORD,openai 覆盖（bm / dler-io）
+#DOMAIN,production-openaicom-storage.azureedge.net
+# openaicom.imgix.net — 被 DOMAIN-KEYWORD,openai 覆盖（bm）
+#DOMAIN-SUFFIX,openaicom.imgix.net
+# cdn.openaimerge.com — 被 DOMAIN-KEYWORD,openai 覆盖（dler-io）
+#DOMAIN,cdn.openaimerge.com
+# js.stripe.com — 被 DOMAIN-SUFFIX,stripe.com 覆盖（dler-io）
+#DOMAIN,js.stripe.com
+# o207216.ingest.sentry.io — 被 DOMAIN-SUFFIX,sentry.io 覆盖（dler-io）
+#DOMAIN,o207216.ingest.sentry.io
+# o33249.ingest.sentry.io — 被 DOMAIN-SUFFIX,sentry.io 覆盖（dler-io）
+#DOMAIN,o33249.ingest.sentry.io
+# browser-intake-datadoghq.com — 已拓宽为 DOMAIN-SUFFIX,browser-intake-datadoghq.com（覆盖 rum.* 等子域）
+#DOMAIN,browser-intake-datadoghq.com
+# challenges.cloudflare.com — 已删：Cloudflare Turnstile 共享域名，所有网站的验证都用它；放进 ChatGPT 组会让小站点的验证流量与站点流量走不同出口，token 校验可能失败（ACL4SSR / dler-io）
+#DOMAIN-SUFFIX,challenges.cloudflare.com
