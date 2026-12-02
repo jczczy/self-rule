@@ -1,33 +1,66 @@
 # NAME: GoogleCN
 # AUTHOR: JC
 # REPO: https://github.com/jczczy/self-rule
-# UPDATED: 2026-11-29 22:42:00
-# DESCRIPTION: 自用 Google 直连表，已剔除被墙的三条（googletagmanager.com、googletagservices.com、2mdn.net，走 Custom-AdBlock.list 拦截）
-# DOMAIN-SUFFIX: 26
-# TOTAL: 26
+# UPDATED: 2026-12-02 12:20
+# DESCRIPTION: 自用 Google 直连表。2026-12-02 复核（第二轮）：线上版 26 条逐条经 GreatFire + 独立第二来源核验；
+# 仅保留 3 条；其余 23 条注释于末尾，其中 7 条迁入 Google.list（走代理），9 条删除（已在 GoogleFCM.list 中），
+# 7 条移入 Custom-AdBlock.list（拦截）。判定标准：GreatFire 判定 + 第二来源交叉验证；
+# 无数据的一律按迁移处理（代理是安全默认，直连只给已证实可通的）。
+# 另 2026-11-29 已剔除 googletagmanager.com、googletagservices.com、2mdn.net（走 Custom-AdBlock.list 拦截）。
+# DOMAIN-SUFFIX: 3
+# TOTAL: 3
+
+# ===== 保留直连（3 条，均已核验）=====
+# 265.com — 用户确认可直连；GreatFire：All clear，最后测试 2026-08-05；Google 收购的中国导航站，国内站点，直连最优。
 DOMAIN-SUFFIX,265.com
-DOMAIN-SUFFIX,alt1-mtalk.google.com
-DOMAIN-SUFFIX,alt2-mtalk.google.com
-DOMAIN-SUFFIX,alt3-mtalk.google.com
-DOMAIN-SUFFIX,alt4-mtalk.google.com
-DOMAIN-SUFFIX,alt5-mtalk.google.com
-DOMAIN-SUFFIX,alt6-mtalk.google.com
-DOMAIN-SUFFIX,alt7-mtalk.google.com
-DOMAIN-SUFFIX,alt8-mtalk.google.com
-DOMAIN-SUFFIX,app-measurement.com
-DOMAIN-SUFFIX,cache.pack.google.com
-DOMAIN-SUFFIX,clickserve.dartsearch.net
-DOMAIN-SUFFIX,crl.pki.goog
-DOMAIN-SUFFIX,dl.google.com
-DOMAIN-SUFFIX,dl.l.google.com
-DOMAIN-SUFFIX,gtm.oasisfeng.com
-DOMAIN-SUFFIX,mtalk.google.com
+# ocsp.pki.goog — 保留直连，置信度高。GreatFire：http://ocsp.pki.goog Not blocked（pki.goog 域页，2026 年）；Google Trust Services CPS：OCSP responder 即 http://ocsp.pki.goog/；crt.sh 多张证书 AIA 均为 http://ocsp.pki.goog/。OCSP 实际走 HTTP（HTTPS 端点未测但实际不用）；延迟敏感、soft-fail，逐次握手都查，代理徒增延迟。注意 pki.goog apex 本身是 Blocked，与 OCSP 端点无关。
 DOMAIN-SUFFIX,ocsp.pki.goog
+# recaptcha.net — 保留直连，置信度高。GreatFire：31 个 URL 中 29 个可达、2 个间歇，最近测试 2026-11-19；http/https 的 recaptcha.net 与 www.recaptcha.net 均为 Not blocked，/recaptcha/api.js Not blocked；Google 官方 FAQ 指定 www.recaptcha.net 为 www.google.com 不可达时的替代域名。对照：www.google.com/recaptcha 为 100% 被墙。注意：仅 api.recaptcha.net 与 api-secure.recaptcha.net 为 Intermittent，主 widget 路径均通。
 DOMAIN-SUFFIX,recaptcha.net
-DOMAIN-SUFFIX,safebrowsing-cache.google.com
-DOMAIN-SUFFIX,settings.crashlytics.com
-DOMAIN-SUFFIX,ssl-google-analytics.l.google.com
-DOMAIN-SUFFIX,toolbarqueries.google.com
-DOMAIN-SUFFIX,tools.google.com
-DOMAIN-SUFFIX,tools.l.google.com
-DOMAIN-SUFFIX,www-googletagmanager.l.google.com
+
+# ===== 以下为注释掉的原条目（23 条），按去向分组，仅作留档，不生效 =====
+# --- 迁入 Google.list（7 条，走代理）---
+# Chrome 更新路径（4 条）：
+# dl.google.com — GreatFire：https://dl.google.com 近 90 天 7/7 受干扰，2026-11-07 100% disrupted；http 间歇性。→ Google.list
+#DOMAIN-SUFFIX,dl.google.com
+# dl.l.google.com — 与 dl.google.com 同服务（l.google.com 变体），同判。→ Google.list
+#DOMAIN-SUFFIX,dl.l.google.com
+# tools.google.com — GreatFire 最后测试 2026-03-14 被封锁；Chrome 更新检查端点。→ Google.list
+#DOMAIN-SUFFIX,tools.google.com
+# tools.l.google.com — 与 tools.google.com 同服务（l.google.com 变体），同判。→ Google.list
+#DOMAIN-SUFFIX,tools.l.google.com
+# 无数据、按迁移处理（3 条）：
+# cache.pack.google.com — GreatFire 无数据；用途为 Chrome 词典/组件下载，走 /edgedl/ 路径，与已证实被墙的 edgedl 同源。→ Google.list
+#DOMAIN-SUFFIX,cache.pack.google.com
+# crl.pki.goog — GreatFire 无数据；同域 c.pki.goog、http://ocsp.pki.goog 不被墙，CRL 走 HTTP、无 SNI 面，倾向低风险，但无直接数据故按迁移处理。→ Google.list
+#DOMAIN-SUFFIX,crl.pki.goog
+# safebrowsing-cache.google.com — GreatFire 无数据；无针对性第二来源。→ Google.list
+#DOMAIN-SUFFIX,safebrowsing-cache.google.com
+
+# --- 删除（9 条，已在 GoogleFCM.list 中，不进 Google.list）---
+# mtalk.google.com 及 alt1–8-mtalk.google.com — Merge.yaml 里 RULE-SET,GoogleFCM 在 GoogleCN 之前，且 GoogleFCM.list 已含这 9 条精确 DOMAIN 匹配；GoogleCN 里的 9 条是从未命中的死规则，删除即可。想让 FCM 真走代理应改“谷歌FCM”组的选择。
+#DOMAIN-SUFFIX,alt1-mtalk.google.com
+#DOMAIN-SUFFIX,alt2-mtalk.google.com
+#DOMAIN-SUFFIX,alt3-mtalk.google.com
+#DOMAIN-SUFFIX,alt4-mtalk.google.com
+#DOMAIN-SUFFIX,alt5-mtalk.google.com
+#DOMAIN-SUFFIX,alt6-mtalk.google.com
+#DOMAIN-SUFFIX,alt7-mtalk.google.com
+#DOMAIN-SUFFIX,alt8-mtalk.google.com
+#DOMAIN-SUFFIX,mtalk.google.com
+
+# --- 移入 Custom-AdBlock.list 拦截（7 条，不进 Google.list）---
+# clickserve.dartsearch.net — 广告点击追踪。Adobe 官方文档：第三方（DoubleClick）追踪模板即 clickserve.dartsearch.net；MVPS hosts 将其列在 [Google via DoubleClick][Tracking Service] 下拦截。→ Custom-AdBlock.list 拦截
+#DOMAIN-SUFFIX,clickserve.dartsearch.net
+# settings.crashlytics.com — 域名已失效。GreatFire：Unresolvable，全球均不可解析（2026-03-10）；Firebase 官方博客 2020-10-22：旧版 Fabric SDK 于 2020-11-15 日落；Fabric 平台 2020-03-31 关闭。→ Custom-AdBlock.list 拦截
+#DOMAIN-SUFFIX,settings.crashlytics.com
+# toolbarqueries.google.com — 服务2016年已死。维基百科：2016-04-15 Google 正式从 Toolbar 移除 PR 分数；SEJ 2016-03-09（Google 发言人确认）：Toolbar PageRank 正式关闭。→ Custom-AdBlock.list 拦截
+#DOMAIN-SUFFIX,toolbarqueries.google.com
+# www-googletagmanager.l.google.com — GTM别名须同拦。纠正：它不是 www.googletagmanager.com 的 CNAME（DoH 验证无 CNAME 记录，直接解析 A 记录 172.217.215.97）；但与主域同属 GTM 脚本端点，留直连会架空对 googletagmanager.com 的拦截。→ Custom-AdBlock.list 拦截
+#DOMAIN-SUFFIX,www-googletagmanager.l.google.com
+# gtm.oasisfeng.com — GTM的CNAME，须同拦。纠正上轮“国内镜像”说法：Google DoH 验证其 CNAME → www.googletagmanager.com，A 记录为 Google IP（172.253.124.97）；阿里 DoH 同样结果。所谓“上海电信国内镜像”两个独立解析器均未复现。放代理仍会加载 GTM，应与 googletagmanager.com 一同拦截。→ Custom-AdBlock.list 拦截
+#DOMAIN-SUFFIX,gtm.oasisfeng.com
+# app-measurement.com — Firebase Analytics（GA 的 App 版）数据上报域名；GreatFire Mixed：apex 不被墙，region1.app-measurement.com Blocked，2026-11-06；Chinaready：Firebase Analytics 在大陆 Unavailable。拦截不影响正常使用，仅统计数据发不出去。→ Custom-AdBlock.list 拦截
+#DOMAIN-SUFFIX,app-measurement.com
+# ssl-google-analytics.l.google.com — 网站版 GA 数据收集端点；GreatFire：不被墙，0/1 受干扰，2026-11-25（仅 1 次）；ChinaWebFoundry：google-analytics.com 3/3 被墙（2026-11-07），GA 收集端在华整体不可靠。→ Custom-AdBlock.list 拦截
+#DOMAIN-SUFFIX,ssl-google-analytics.l.google.com
