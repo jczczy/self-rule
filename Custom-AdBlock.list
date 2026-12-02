@@ -1,14 +1,14 @@
 # NAME: Custom-AdBlock
 # AUTHOR: JC
 # REPO: https://github.com/jczczy/self-rule
-# UPDATED: 2026-12-02 12:36
+# UPDATED: 2026-12-02 16:10
 # DESCRIPTION: 自用广告拦截表
 # DOMAIN: 220
 # DOMAIN-KEYWORD: 34
-# DOMAIN-SUFFIX: 253
+# DOMAIN-SUFFIX: 369
 # IP-CIDR: 5
 # IP-CIDR6: 1
-# TOTAL: 513
+# TOTAL: 629
 # 1. Google 被墙域名（统计与广告，直接拦截)
 # --------------------------------------------------
 DOMAIN-SUFFIX,googletagmanager.com
@@ -545,6 +545,127 @@ IP-CIDR,124.192.153.42/32,no-resolve
 IP-CIDR,118.89.204.198/32,no-resolve
 IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,no-resolve
 
+# --------------------------------------------------
+# 4. uBlock 补充（2026-12-02，从 uBlock filters / privacy 提取的纯域名拦截）
+# 来源：uBlockOrigin/uAssets filters.txt + privacy.txt，仅取无选项的 ||domain^ 规则
+# 已与全部广告表（Custom-AdBlock、bm Advertising、bm Advertising_Domain、BanEasyPrivacy、BanAD、BanProgramAD、Adblock4limbo）去重
+# --------------------------------------------------
+DOMAIN-SUFFIX,a.stateless.me
+DOMAIN-SUFFIX,aa.pornvideotop.com
+DOMAIN-SUFFIX,adblockenterpriseedition.com
+DOMAIN-SUFFIX,adn.porndig.com
+DOMAIN-SUFFIX,adnotbad.com
+DOMAIN-SUFFIX,analytics-service.api.linkme.global
+DOMAIN-SUFFIX,ast.techbook.de
+DOMAIN-SUFFIX,b90.yahoo.co.jp
+DOMAIN-SUFFIX,bdvmetricas.banvenez.com.ve
+DOMAIN-SUFFIX,catsnbootsncats2020.com
+DOMAIN-SUFFIX,cfgr2.com
+DOMAIN-SUFFIX,chpok.site
+DOMAIN-SUFFIX,cj.dotomi.com
+DOMAIN-SUFFIX,cjewz.com
+DOMAIN-SUFFIX,client-telemetry.roblox.com
+DOMAIN-SUFFIX,clipbongda.info
+DOMAIN-SUFFIX,clivads.com
+DOMAIN-SUFFIX,clprr.com
+DOMAIN-SUFFIX,collect.trendyol.com
+DOMAIN-SUFFIX,copyhomework.com
+DOMAIN-SUFFIX,coursecopy.com
+DOMAIN-SUFFIX,cza.crazygames.com
+DOMAIN-SUFFIX,d13jhr4vol1304.cloudfront.net
+DOMAIN-SUFFIX,d19f0dp1dh77jq.cloudfront.net
+DOMAIN-SUFFIX,d1b0fk9ns6n0w9.cloudfront.net
+DOMAIN-SUFFIX,d1pozdfelzfhyt.cloudfront.net
+DOMAIN-SUFFIX,d2wpknqle9nuv8.cloudfront.net
+DOMAIN-SUFFIX,d3t9nyds4ufoqz.cloudfront.net
+DOMAIN-SUFFIX,damoh.welect.de
+DOMAIN-SUFFIX,data-saver-cindi.herokuapp.com
+DOMAIN-SUFFIX,data.cheatography.com
+DOMAIN-SUFFIX,ddacn6pr5v0tl.cloudfront.net
+DOMAIN-SUFFIX,demeter-tr-core-collect.trendyol.com
+DOMAIN-SUFFIX,detect-ccd.creativecloud.adobe.com
+DOMAIN-SUFFIX,doathair.com
+DOMAIN-SUFFIX,doo6pwib3qngu.cloudfront.net
+DOMAIN-SUFFIX,e-stat.huya.com
+DOMAIN-SUFFIX,elements.video
+DOMAIN-SUFFIX,forwardrb.bid
+DOMAIN-SUFFIX,freetrckr.com
+DOMAIN-SUFFIX,fubuki-umami.space
+DOMAIN-SUFFIX,get-link.xyz
+DOMAIN-SUFFIX,gigachadlitics.b-cdn.net
+DOMAIN-SUFFIX,global.telemetry.insights.video.a2z.com
+DOMAIN-SUFFIX,go.portail-assurance.ca
+DOMAIN-SUFFIX,hrtya.com
+DOMAIN-SUFFIX,ichlnk.com
+DOMAIN-SUFFIX,js.allporncomic.com
+DOMAIN-SUFFIX,kataprius.com
+DOMAIN-SUFFIX,log.oto.com.vn
+DOMAIN-SUFFIX,log.tinxe.vn
+DOMAIN-SUFFIX,metrics.surinenglish.com
+DOMAIN-SUFFIX,metricsjs.link
+DOMAIN-SUFFIX,minerva.devices.a2z.com
+DOMAIN-SUFFIX,monetization.prod.invmed.co
+DOMAIN-SUFFIX,mtm.sms-ol.com
+DOMAIN-SUFFIX,n1g459ky7y.com
+DOMAIN-SUFFIX,netronline.dev
+DOMAIN-SUFFIX,okean-qoj.com
+DOMAIN-SUFFIX,p23hxejm1.com
+DOMAIN-SUFFIX,pbc.nypost.com
+DOMAIN-SUFFIX,perfotrack.com
+DOMAIN-SUFFIX,pi.reddit.com
+DOMAIN-SUFFIX,pla.uqload.vc
+DOMAIN-SUFFIX,poweredbyliquidfire.mobi
+DOMAIN-SUFFIX,promos.investing.com
+DOMAIN-SUFFIX,protectsurf-a.akamaihd.net
+DOMAIN-SUFFIX,proxyhog.com
+DOMAIN-SUFFIX,psaiceex.net
+DOMAIN-SUFFIX,pub.searchnova.net
+DOMAIN-SUFFIX,publictelemetry.tophat.com
+DOMAIN-SUFFIX,pxtrkapp.com
+DOMAIN-SUFFIX,quizlookup.com
+DOMAIN-SUFFIX,quiztoolbox.com
+DOMAIN-SUFFIX,rainbow.sheepesports.com
+DOMAIN-SUFFIX,ronnoble.com
+DOMAIN-SUFFIX,s.pie.org
+DOMAIN-SUFFIX,scripts.stay22.com
+DOMAIN-SUFFIX,sdk.optimove.net
+DOMAIN-SUFFIX,sentry.efabrica.sk
+DOMAIN-SUFFIX,sersh.com
+DOMAIN-SUFFIX,serverads.net
+DOMAIN-SUFFIX,share.notizie.it
+DOMAIN-SUFFIX,signal.falixnodes.net
+DOMAIN-SUFFIX,simonzody.com
+DOMAIN-SUFFIX,slc.cbssports.com
+DOMAIN-SUFFIX,smartaccess.biz
+DOMAIN-SUFFIX,socke7.com
+DOMAIN-SUFFIX,spexjs.com
+DOMAIN-SUFFIX,static-rmr.reworldmediafactory.com
+DOMAIN-SUFFIX,stats.index.hr
+DOMAIN-SUFFIX,stats.pronouns.page
+DOMAIN-SUFFIX,stats.webgames.io
+DOMAIN-SUFFIX,strpjmp.com
+DOMAIN-SUFFIX,studyeffect.com
+DOMAIN-SUFFIX,stw.dl-protect.link
+DOMAIN-SUFFIX,t.simply-hentai.com
+DOMAIN-SUFFIX,t.xfeed.com
+DOMAIN-SUFFIX,terperbelomo.info
+DOMAIN-SUFFIX,testbooksolutions.com
+DOMAIN-SUFFIX,track.link-tds.com
+DOMAIN-SUFFIX,track.opt-tds.com
+DOMAIN-SUFFIX,track.vtcnews.vn
+DOMAIN-SUFFIX,tradeadsexchange.com
+DOMAIN-SUFFIX,trck.eczyl.com
+DOMAIN-SUFFIX,trcp.gamefantech.com
+DOMAIN-SUFFIX,ua.xstory-fr.com
+DOMAIN-SUFFIX,udc.yahoo.com
+DOMAIN-SUFFIX,umami.webtor.io
+DOMAIN-SUFFIX,users.videasy.to
+DOMAIN-SUFFIX,va.huya.com
+DOMAIN-SUFFIX,washpost.nile.works
+DOMAIN-SUFFIX,willalland.info
+DOMAIN-SUFFIX,winfr-wtc.com
+DOMAIN-SUFFIX,yandexmetrica.com
+DOMAIN-SUFFIX,yollamedia.com
 # --------------------------------------------------
 # 已优化掉的冗余条目（2026-12-02，被父规则覆盖，注释留档，不生效）
 # --------------------------------------------------
