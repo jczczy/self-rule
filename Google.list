@@ -1,14 +1,14 @@
 # NAME: Google
 # AUTHOR: JC
 # REPO: https://github.com/jczczy/self-rule
-# UPDATED: 2026-11-30
+# UPDATED: 2026-12-02 12:20
 # SOURCE: https://github.com/blackmatrix7/ios_rule_script (已归档，内容冻结于 2026-05-12)
 # DOMAIN: 1
 # DOMAIN-KEYWORD: 5
-# DOMAIN-SUFFIX: 684
+# DOMAIN-SUFFIX: 692
 # IP-CIDR: 5
 # USER-AGENT: 3
-# TOTAL: 698
+# TOTAL: 706
 DOMAIN,voice.telephony.goog
 DOMAIN-SUFFIX,0emm.com
 DOMAIN-SUFFIX,1e100.net
@@ -707,3 +707,27 @@ IP-CIDR,173.194.0.0/16,no-resolve
 IP-CIDR,216.73.80.0/20,no-resolve
 IP-CIDR,2620:120:e000::/40,no-resolve
 IP-CIDR,74.125.0.0/16,no-resolve
+
+# ===== 2026-12-02 自 GoogleCN.list 迁入（8 条，原直连表，经 GreatFire + 独立第二来源逐条核验被墙 / 未证实可直连，改走代理）=====
+# 说明：本段全部走 RULE-SET,Google → 油管视频（代理）。其中 7 行原表已有宽泛行隐含覆盖（DOMAIN-SUFFIX,google.com / DOMAIN-SUFFIX,pki.goog），
+# 显式列出只为迁移清晰、防止以后宽泛行被删；真正新增覆盖的只有 edgedl.me.gvt1.com 1 行。
+# 注意：mtalk 9 条不在此段——它们已在 GoogleFCM.list 中，Merge.yaml 里 GoogleFCM 先于 Google 命中，从 GoogleCN 删除即可，无需迁入。
+# 注意：统计 2 条（app-measurement.com、ssl-google-analytics.l.google.com）不在此段——已决定拦截，见 Custom-AdBlock.list。
+# Chrome 更新路径（4 条）：
+# dl.google.com — GreatFire：https://dl.google.com 近 90 天 7/7 受干扰，2026-11-07 100% disrupted；http 间歇性。
+DOMAIN-SUFFIX,dl.google.com
+# dl.l.google.com — 与 dl.google.com 同服务（l.google.com 变体），同判。
+DOMAIN-SUFFIX,dl.l.google.com
+# tools.google.com — GreatFire 最后测试 2026-03-14 被封锁；Chrome 更新检查端点。
+DOMAIN-SUFFIX,tools.google.com
+# tools.l.google.com — 与 tools.google.com 同服务（l.google.com 变体），同判。
+DOMAIN-SUFFIX,tools.l.google.com
+# edgedl.me.gvt1.com — GreatFire：http/https 均 Blocked；原 Google.list 无 gvt1.com 后缀，仅 4 条 redirector.*.gvt1.com，必须显式加入。
+DOMAIN-SUFFIX,edgedl.me.gvt1.com
+# 无数据、按迁移处理（3 条）：
+# cache.pack.google.com — GreatFire 无数据；用途为 Chrome 词典/组件下载，走 /edgedl/ 路径，与已证实被墙的 edgedl 同源。
+DOMAIN-SUFFIX,cache.pack.google.com
+# crl.pki.goog — GreatFire 无数据；同域 c.pki.goog、http://ocsp.pki.goog 不被墙，CRL 走 HTTP、无 SNI 面，倾向低风险，但无直接数据故按迁移处理。
+DOMAIN-SUFFIX,crl.pki.goog
+# safebrowsing-cache.google.com — GreatFire 无数据；无针对性第二来源。
+DOMAIN-SUFFIX,safebrowsing-cache.google.com
