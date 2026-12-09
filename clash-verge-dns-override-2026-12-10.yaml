@@ -1,4 +1,4 @@
-# 合并版：用户定版（25项fake-ip-filter + geosite:cn,private）+ 3rd-v的 * 与 fallback-lazy-query
+# 合并版v2：用户定版 + fallback-lazy-query（不加 *，单级名真查询有外泄/延迟副作用）
 dns:
   enable: true
   listen: 127.0.0.1:1053
@@ -12,7 +12,6 @@ dns:
   use-system-hosts: true
   ipv6: true
   fake-ip-filter:
-  - '*'
   - +.lan
   - +.local
   - '*.arpa'
