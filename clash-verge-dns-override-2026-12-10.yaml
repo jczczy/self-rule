@@ -1,4 +1,4 @@
-=-# 合并版v3：主DNS真正主力；fallback-filter只留ipcidr黑名单，geoip关、domain清空；fallback-lazy-query开
+# 合并版v3：主DNS真正主力；fallback-filter只留ipcidr黑名单，geoip关、domain清空；fallback-lazy-query开
 dns:
   enable: true
   listen: 127.0.0.1:1053
