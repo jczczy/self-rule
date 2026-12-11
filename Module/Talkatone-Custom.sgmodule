@@ -1,0 +1,149 @@
+#!name=🆃🅾🅿🅼🅾🅳🆂 Talkatone（自用版）
+#!icon=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/App/talkatone.png
+#!desc=Talkatone 日常使用模块，需进入参数编辑详细设置
+#!arguments=节点检测:Talkatone
+#!arguments-desc=分流代理策略\n\n· 支持填入节点名称或代理分组名称指定分流\n\n· 默认值是首页节点\n\n· 本模块包含去广告规则，可去除部分第三方广告，仅适用于登陆后使用，不适用于软件注册。Talkatone 针对使用者 IP 的审查趋于严格，单纯的分流的做法可能在部分节点或网络环境下不再有效，建议分别测试有效节点
+#!author=LOWERTOP（自用修改版 by jczczy）
+#!homepage=https://github.com/jczczy/self-rule
+#!url=https://raw.githubusercontent.com/jczczy/self-rule/main/Module/Talkatone-Custom.sgmodule
+
+# ============================================================
+# 来源：LOWERTOP/Shadowrocket-First 的 Talkatone.sgmodule
+# 原始地址：https://raw.githubusercontent.com/LOWERTOP/Shadowrocket-First/refs/heads/main/Talkatone.sgmodule
+# 修改日期：2026-12-11
+# 托管地址（更新地址）：https://raw.githubusercontent.com/jczczy/self-rule/main/Module/Talkatone-Custom.sgmodule
+# 文件名说明：与原版同名会互相覆盖，故改名为 Talkatone-Custom.sgmodule，可与原版共存
+#
+# 自用修改内容（与原版对比）：
+# 1. 参数默认值 PROXY 改为 Talkatone 策略组（节点检测）
+# 2. 删除 7 条去广告 REJECT：blueduckredapple.com、lazybumblebee.com、
+#    appgrowth.com、everestop.io、bidmachine.io、ampaeservices.com、thecatmachine.com
+# 3. tktn.at、tktn.be、vm.talkatone.com、tenor.com 由 {{{代理分流}}} 参数改为写死 Talkatone 组
+# 4. 原版 DIRECT 的域名与 IP 段全部改走 Talkatone 组：
+#    talkatone.com、ip-api.com、cohere.com、agkn.com、crashlytics.com、
+#    inmobi.com、inner-active.mobi、kochava.com、mobilefuse.com 及 5 个 SIP/RTP IP 段
+# 5. 代理分流参数已无规则引用，托管时删除该参数，只保留节点检测
+# ============================================================
+
+[Rule]
+# 以下为该软件部分去广告规则
+# DOMAIN-KEYWORD,googleads,REJECT
+DOMAIN-SUFFIX,eqt-gc.rendering.sharethrough.com,REJECT
+DOMAIN-SUFFIX,sdkc.vervegroupinc.net,REJECT
+DOMAIN-SUFFIX,api.nextgen.verve.net,REJECT
+DOMAIN-SUFFIX,smartadserver.com,REJECT
+
+DOMAIN-SUFFIX,tk0x1.com,REJECT
+DOMAIN-SUFFIX,bidswitch.net,REJECT
+DOMAIN-SUFFIX,iteleserve.com,REJECT
+DOMAIN-SUFFIX,serveteck.com,REJECT
+
+DOMAIN-WILDCARD,lb-iad-*.tktn.be,REJECT
+DOMAIN-SUFFIX,adrta.com,REJECT
+DOMAIN-SUFFIX,creatives.smadex.com,REJECT
+DOMAIN-SUFFIX,static-content-1.smadex.com,REJECT
+DOMAIN-SUFFIX,imp-lb-us2.jampp.com,REJECT
+DOMAIN-SUFFIX,br-trk.smadex.com,REJECT
+
+DOMAIN-SUFFIX,aax.amazon-adsystem.com,REJECT
+DOMAIN-SUFFIX,aax-fe.amazon-adsystem.com,REJECT
+DOMAIN-SUFFIX,aax-fe-sin.amazon-adsystem.com,REJECT
+DOMAIN-SUFFIX,ads.inmobi.com,REJECT
+DOMAIN-SUFFIX,ads.pubmatic.com,REJECT
+DOMAIN-SUFFIX,adsappier.com,REJECT
+DOMAIN-SUFFIX,amazon-adsystem.com,REJECT
+DOMAIN-SUFFIX,app-analytics-services.com,REJECT
+DOMAIN-SUFFIX,appier.net,REJECT
+DOMAIN-SUFFIX,appiersig.com,REJECT
+DOMAIN-SUFFIX,au.w.inmobi.com,REJECT
+DOMAIN-SUFFIX,b.de.inmobi.com,REJECT
+DOMAIN-SUFFIX,bidder.criteo.com,REJECT
+DOMAIN-SUFFIX,c.amazon-adsystem.com,REJECT
+DOMAIN-SUFFIX,cdn.liftoff-creatives.io,REJECT
+DOMAIN-SUFFIX,cdn.mobilefuse.com,REJECT
+DOMAIN-SUFFIX,cdn2.inner-active.mobi,REJECT
+DOMAIN-SUFFIX,cdn-f.adsmoloco.com,REJECT
+DOMAIN-SUFFIX,config.inmobi.com,REJECT
+DOMAIN-SUFFIX,cr.adsappier.com,REJECT
+DOMAIN-SUFFIX,criteo.com,REJECT
+DOMAIN-SUFFIX,dspbeacons.ihasdsp.inmobi.com,REJECT
+DOMAIN-SUFFIX,dspbeacons.old.ihasdsp.inmobi.com,REJECT
+DOMAIN-SUFFIX,ep7.facebook.com,REJECT
+DOMAIN-SUFFIX,et-eus.w.inmobi.com,REJECT
+DOMAIN-SUFFIX,ets-ap-southeast-1.track.smaato.net,REJECT
+DOMAIN-SUFFIX,exchange-b-events.inner-active.mobi,REJECT
+DOMAIN-SUFFIX,firebaseinstallations.googleapis.com,REJECT
+DOMAIN-SUFFIX,firebaselogging-pa.googleapis.com,REJECT
+DOMAIN-SUFFIX,firebaseremoteconfig.googleapis.com,REJECT
+DOMAIN-SUFFIX,firebase-settings.crashlytics.com,REJECT
+DOMAIN-SUFFIX,fundingchoicesmessages.google.com,REJECT
+DOMAIN-SUFFIX,googleads.g.doubleclick.net,REJECT
+DOMAIN-SUFFIX,googleads.g.doubleclick-cn.net,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,gum.criteo.com,REJECT
+DOMAIN-SUFFIX,i.l.inmobicdn.net,REJECT
+DOMAIN-SUFFIX,i.l-dsp.inmobicdn.net,REJECT
+DOMAIN-SUFFIX,ic.de.inmobi.com,REJECT
+DOMAIN-SUFFIX,impression.link,REJECT
+DOMAIN-SUFFIX,impression-asia.liftoff.io,REJECT
+DOMAIN-SUFFIX,ins.track.tappx.com,REJECT
+DOMAIN-SUFFIX,lh3.googleadsserving.cn,REJECT
+DOMAIN-SUFFIX,mads.amazon-adsystem.com,REJECT
+DOMAIN-SUFFIX,mfx.mobilefuse.com,REJECT
+DOMAIN-SUFFIX,mt-usw.appiersig.com,REJECT
+DOMAIN-SUFFIX,pagead2.googlesyndication-cn.com,REJECT
+DOMAIN-SUFFIX,pubmatic.com,REJECT
+DOMAIN-SUFFIX,sdk-dnt.ad.smaato.net,REJECT
+DOMAIN-SUFFIX,sdk-events.inner-active.mobi,REJECT
+DOMAIN-SUFFIX,sdk-files.smaato.net,REJECT
+DOMAIN-SUFFIX,sdk-hb-cfg.smaato.net,REJECT
+DOMAIN-SUFFIX,skadnetworks.fyber.com,REJECT
+DOMAIN-SUFFIX,smaato.net,REJECT
+DOMAIN-SUFFIX,ssp.api.tappx.com,REJECT
+DOMAIN-SUFFIX,supply.inmobicdn.net,REJECT
+DOMAIN-SUFFIX,taboola.com,REJECT
+DOMAIN-SUFFIX,tappx.com,REJECT
+DOMAIN-SUFFIX,tpc.googlesyndication-cn.com,REJECT
+DOMAIN-SUFFIX,tr-asia.adsmoloco.com,REJECT
+DOMAIN-SUFFIX,view.adjust.com,REJECT
+DOMAIN-SUFFIX,vst.c.appier.net,REJECT
+DOMAIN-SUFFIX,wv.inner-active.mobi,REJECT
+DOMAIN-SUFFIX,www.googletagservices-cn.com,REJECT
+
+DOMAIN-WILDCARD,xmpp*.tktn.be,{{{节点检测}}}
+
+DOMAIN-SUFFIX,tktn.at,Talkatone
+DOMAIN-SUFFIX,tktn.be,Talkatone
+
+DOMAIN-SUFFIX,vm.talkatone.com,Talkatone
+
+DOMAIN-SUFFIX,tenor.com,Talkatone
+
+# 以下原版为直连规则，自用版全部改走 Talkatone 策略组
+
+# Talkatone 核心服务与出网 IP 探测
+DOMAIN-SUFFIX,talkatone.com,Talkatone
+DOMAIN-SUFFIX,ip-api.com,Talkatone
+DOMAIN-SUFFIX,cohere.com,Talkatone
+
+# 广告、设备归因与遥测组件（维持应用存活）
+DOMAIN-SUFFIX,agkn.com,Talkatone
+DOMAIN-SUFFIX,crashlytics.com,Talkatone
+DOMAIN-SUFFIX,inmobi.com,Talkatone
+DOMAIN-SUFFIX,inner-active.mobi,Talkatone
+DOMAIN-SUFFIX,kochava.com,Talkatone
+DOMAIN-SUFFIX,mobilefuse.com,Talkatone
+
+# SIP/RTP 信令与音频媒体传输 IP 段
+IP-CIDR,50.117.27.0/24,Talkatone,no-resolve
+IP-CIDR,63.251.124.0/24,Talkatone,no-resolve
+IP-CIDR,69.46.75.0/24,Talkatone,no-resolve
+IP-CIDR,205.164.56.0/24,Talkatone,no-resolve
+IP-CIDR,216.172.154.0/24,Talkatone,no-resolve
+
+# 本模块暂不启用以下内容
+# [URL Rewrite]
+# ^https?:\/\/alt-r\.my\.com\/mobile - reject-dict
+# ^https?:\/\/imgx\.jampp\.com\/imgsrv\/tn - reject-img
+# [MITM]
+# hostname = %APPEND% alt-r.my.com, imgx.jampp.com
