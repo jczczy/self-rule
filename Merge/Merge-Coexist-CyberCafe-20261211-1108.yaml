@@ -1,0 +1,1704 @@
+# ============================================================
+# Clash Verge Rev 共存版 —— 网吧版 —— 覆写部分
+# 来源：GitHub jczczy/self-rule 的 Merge-2026-12-09-ForCyberCafe.yaml（全文保留，含原注释）
+# 配对脚本：Script-Coexist-CyberCafe-20261211-1108.js
+# 分工：覆写保留全部代码（sniffer / tun / dns / proxy-groups /
+#       rule-providers / rules），好读、好改；脚本只过滤信息节点，
+#       不接管任何覆写代码。现用版与网吧版结构一致。
+# 用法：本文件内容放进「全局扩展覆写配置」，配对脚本内容放进
+#       「全局扩展脚本」。本地文件名仍是 profiles\Merge.yaml
+#       和 profiles\Script.js。
+# ============================================================
+
+# 1. 流量嗅探核心配置（核心保留）
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  force-dns-mapping: true
+  override-destination: true
+  sniff:
+    HTTP:
+      ports:
+        - 80
+        - 443
+      override-destination: true
+    TLS:
+      ports:
+        - 443
+        - 8443
+    QUIC:
+      ports:
+        - 443
+  skip-domain:
+    - +.push.apple.com
+    - dlg.io.mi.com
+    - +.wechat.com
+    - +.weixin.qq.com
+    - +.wx.qq.com
+  skip-dst-address:
+  # Telegram IPv4
+    - 91.105.192.0/23
+    - 91.108.4.0/22
+    - 91.108.8.0/21
+    - 91.108.16.0/21
+    - 91.108.56.0/22
+    - 95.161.64.0/20
+    - 109.239.140.0/24
+    - 149.154.160.0/20
+    - 185.76.151.0/24
+  # Telegram IPv6
+    - 2001:67c:4e8::/48
+    - 2001:b28:f23c::/47
+    - 2001:b28:f23f::/48
+    - 2a0a:f280::/32
+
+# 2. TUN 虚拟网卡核心配置（已移除被接管的 stack）
+tun:
+  enable: true
+  device: Mihomo
+  auto-route: true
+  auto-redirect: false
+  auto-detect-interface: true
+  dns-hijack:
+    - any:53
+  route-exclude-address: []
+  mtu: 1500
+  strict-route: true
+
+# 3. 其他非冲突项及 Geo 数据库设置
+mode: rule
+log-level: info
+external-controller: ""
+ipv6: true
+redir-port: 0
+tproxy-port: 0
+tcp-concurrent: true
+find-process-mode: always
+bind-address: "*"
+lan-allowed-ips:
+  - 0.0.0.0/0
+  - ::/0
+lan-disallowed-ips: []
+authentication: []
+skip-auth-prefixes:
+  - 127.0.0.1/32
+profile:
+  store-selected: true
+  store-fake-ip: true
+geo-auto-update: true
+geo-update-interval: 8
+lgbm-auto-update: false
+lgbm-update-interval: 72
+lgbm-url: ""
+geodata-mode: false
+geox-url:
+  geoip: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip-lite.dat
+  geosite: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat
+  mmdb: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb
+  asn: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb
+
+# ==========================================
+# 以下为被应用设置接管、已注释并移到底部的字段：
+# ==========================================
+# mixed-port: 7890                        # 1. mixed-port
+# socks-port: 7891                        # 2. socks-port
+# port: 7892                              # 3. port
+# allow-lan: true                         # 4. allow-lan
+# unified-delay: true                     # 5. unified-delay
+# tun:
+#   stack: mixed                          # 6. tun.stack (已被应用接管)
+# 注：dns 已移入上方正式 dns: 段
+
+
+
+
+# DNS（Verge 应用设置接管的 8 个字段已移除：default-nameserver/direct-nameserver/fake-ip-filter/fallback/fallback-filter/nameserver/proxy-server-nameserver/use-system-hosts；其余字段由覆写提供）
+dns:
+  enable: true
+  ipv6: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  use-hosts: false
+  respect-rules: true
+  fake-ip-filter-mode: blacklist
+
+proxy-groups:
+  - name: ⚖️ 轮询
+    icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/balance.svg
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: round-robin
+    include-all: true
+  - name: ⚖️ 散列
+    icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/merry_go.svg
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: consistent-hashing
+    include-all: true
+  - name: 节点选择
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png
+    type: select
+    proxies:
+      - 手动切换
+      - 自动选择
+      - 香港节点
+      - 香港(延迟优选)
+      - 香港(故障转移)
+      - 香港(负载轮询)
+      - 香港(负载散列)
+      - 台湾节点
+      - 台湾(延迟优选)
+      - 台湾(故障转移)
+      - 台湾(负载轮询)
+      - 台湾(负载散列)
+      - 狮城节点
+      - 狮城(延迟优选)
+      - 狮城(故障转移)
+      - 狮城(负载轮询)
+      - 狮城(负载散列)
+      - 日本节点
+      - 日本(延迟优选)
+      - 日本(故障转移)
+      - 日本(负载轮询)
+      - 日本(负载散列)
+      - 美国节点
+      - 美国(延迟优选)
+      - 美国(故障转移)
+      - 美国(负载轮询)
+      - 美国(负载散列)
+      - 韩国节点
+      - 韩国(延迟优选)
+      - 韩国(故障转移)
+      - 韩国(负载轮询)
+      - 韩国(负载散列)
+  - name: 手动切换
+    icon: https://fastly.jsdelivr.net/gh/shindgewongxj/WHATSINStash@master/icon/select.png
+    type: select
+    include-all: true
+  - name: 自动选择
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+    type: url-test
+    include-all: true
+    interval: 300
+    tolerance: 50
+  - name: 电报消息
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
+    type: select
+    proxies:
+      - ⚖️ 轮询
+      - ⚖️ 散列
+      - 节点选择
+      - 香港(负载轮询)
+      - 日本(负载轮询)
+      - 狮城(负载轮询)
+      - 台湾(负载轮询)
+      - 韩国(负载轮询)
+      - 美国(负载轮询)
+      - 自动选择
+      - 狮城节点
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 美国节点
+      - 韩国节点
+      - 手动切换
+      - DIRECT
+  - name: 油管视频
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
+    type: select
+    proxies:
+      - 节点选择
+      - 自动选择
+      - 狮城节点
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 美国节点
+      - 美国(故障转移)
+      - 韩国节点
+      - 专线节点
+      - 手动切换
+      - 香港(负载轮询)
+      - 日本(负载轮询)
+      - 狮城(负载轮询)
+      - 台湾(负载轮询)
+      - 韩国(负载轮询)
+      - 美国(负载轮询)
+      - DIRECT
+  - name: AIHub
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Bot.png
+    type: select
+    proxies:
+      - 节点选择
+      - 自动选择
+      - 美国节点
+      - 美国(故障转移)
+      - 美国(延迟优选)
+      - 美国(负载轮询)
+      - 狮城节点
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 韩国节点
+      - 手动切换
+      - DIRECT
+  - name: ChatGPT
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png
+    type: select
+    proxies:
+      - 美国节点
+      - 美国(故障转移)
+      - 美国(延迟优选)
+      - 美国(负载轮询)
+      - 日本节点
+      - 台湾节点
+      - 狮城节点
+      - 韩国节点
+      - 香港节点
+      - 自动选择
+      - 手动切换
+  - name: Gemini
+    icon: https://raw.githubusercontent.com/shanselman/toasty/main/icons/gemini.png
+    type: select
+    proxies:
+      - 美国节点
+      - 美国(故障转移)
+      - 美国(延迟优选)
+      - 美国(负载轮询)
+      - 日本节点
+      - 台湾节点
+      - 狮城节点
+      - 韩国节点
+      - 香港节点
+      - 自动选择
+      - 手动切换
+  - name: 推特
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Twitter.png
+    type: select
+    proxies:
+      - 节点选择
+      - 自动选择
+      - 狮城节点
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 美国节点
+      - 美国(故障转移)
+      - 韩国节点
+      - 专线节点
+      - 手动切换
+      - 香港(负载轮询)
+      - 日本(负载轮询)
+      - 狮城(负载轮询)
+      - 台湾(负载轮询)
+      - 韩国(负载轮询)
+      - 美国(负载轮询)
+      - DIRECT
+  - name: Facebook
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Facebook.png
+    type: select
+    proxies:
+      - 节点选择
+      - 自动选择
+      - 狮城节点
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 美国节点
+      - 美国(故障转移)
+      - 韩国节点
+      - 专线节点
+      - 手动切换
+      - 香港(负载轮询)
+      - 日本(负载轮询)
+      - 狮城(负载轮询)
+      - 台湾(负载轮询)
+      - 韩国(负载轮询)
+      - 美国(负载轮询)
+      - DIRECT
+  - name: Instagram
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Instagram.png
+    type: select
+    proxies:
+      - 节点选择
+      - 自动选择
+      - 狮城节点
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 美国节点
+      - 美国(故障转移)
+      - 韩国节点
+      - 专线节点
+      - 手动切换
+      - 香港(负载轮询)
+      - 日本(负载轮询)
+      - 狮城(负载轮询)
+      - 台湾(负载轮询)
+      - 韩国(负载轮询)
+      - 美国(负载轮询)
+      - DIRECT
+  - name: GitHub
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/github.png
+    type: select
+    proxies:
+      - 美国节点
+      - 美国(故障转移)
+      - 狮城节点
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 韩国节点
+      - ⚖️ 轮询
+      - ⚖️ 散列
+      - 节点选择
+      - 自动选择
+      - 手动切换
+      - DIRECT
+  - name: TikTok
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
+    type: select
+    proxies:
+      - 节点选择
+      - 自动选择
+      - 狮城节点
+      - 台湾节点
+      - 日本节点
+      - 美国节点
+      - 韩国节点
+      - 手动切换
+      - 奈飞节点
+      - DIRECT
+  - name: Javporn
+    icon: https://raw.githubusercontent.com/jczczy/self-rule/main/javbus.png
+    type: select
+    proxies:
+      - 香港(负载轮询)
+      - 日本(负载轮询)
+      - 狮城(负载轮询)
+      - 台湾(负载轮询)
+      - 韩国(负载轮询)
+      - 美国(负载轮询)
+      - 狮城节点
+      - 日本节点
+      - 台湾节点
+      - 美国节点
+      - 韩国节点
+      - 香港节点
+      - 自动选择
+      - 手动切换
+  - name: Cryptocurrency
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Cryptocurrency.png
+    type: select
+    proxies:
+      - 狮城节点
+      - 台湾节点
+      - 美国节点
+      - 韩国节点
+      - 香港节点
+      - 日本节点
+      - 自动选择
+      - 手动切换
+      - DIRECT
+  - name: 巴哈姆特
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Bahamut.png
+    type: select
+    proxies:
+      - 台湾节点
+      - 节点选择
+      - 手动切换
+      - DIRECT
+  - name: 哔哩哔哩
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/bilibili.png
+    type: select
+    proxies:
+      - 全球直连
+      - 台湾节点
+      - 香港节点
+  - name: 奈飞视频
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflix.png
+    type: select
+    proxies:
+      - 节点选择
+      - 自动选择
+      - 奈飞节点
+      - 狮城节点
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 美国节点
+      - 韩国节点
+      - 手动切换
+      - DIRECT
+  - name: 国外媒体
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ForeignMedia.png
+    type: select
+    proxies:
+      - 节点选择
+      - 自动选择
+      - 香港节点
+      - 台湾节点
+      - 狮城节点
+      - 日本节点
+      - 美国节点
+      - 韩国节点
+      - 手动切换
+      - DIRECT
+  - name: 国内媒体
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
+    type: select
+    proxies:
+      - DIRECT
+      - 香港节点
+      - 台湾节点
+      - 狮城节点
+      - 日本节点
+      - 手动切换
+  - name: 谷歌FCM
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
+    type: select
+    proxies:
+      - 油管视频
+      - 手动切换
+      - 节点选择
+      - 日本节点
+      - 香港节点
+      - 台湾节点
+      - 狮城节点
+      - 美国节点
+      - 美国(故障转移)
+      - 韩国节点
+      - DIRECT
+  - name: 微软Bing
+    icon: https://fastly.jsdelivr.net/gh/shindgewongxj/WHATSINStash@master/icon/bing.png
+    type: select
+    proxies:
+      - DIRECT
+      - 节点选择
+      - 美国节点
+      - 香港节点
+      - 台湾节点
+      - 狮城节点
+      - 日本节点
+      - 韩国节点
+      - 手动切换
+  - name: 微软云盘
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/OneDrive.png
+    type: select
+    proxies:
+      - DIRECT
+      - 节点选择
+      - 美国节点
+      - 香港节点
+      - 台湾节点
+      - 狮城节点
+      - 日本节点
+      - 韩国节点
+      - 手动切换
+  - name: 微软服务
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
+    type: select
+    proxies:
+      - 节点选择
+      - DIRECT
+      - 美国节点
+      - 香港节点
+      - 台湾节点
+      - 狮城节点
+      - 日本节点
+      - 韩国节点
+      - 手动切换
+  - name: 苹果服务
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
+    type: select
+    proxies:
+      - DIRECT
+      - 节点选择
+      - 美国节点
+      - 香港节点
+      - 台湾节点
+      - 狮城节点
+      - 日本节点
+      - 韩国节点
+      - 手动切换
+  - name: 游戏平台
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
+    type: select
+    proxies:
+      - DIRECT
+      - 节点选择
+      - 美国节点
+      - 香港节点
+      - 台湾节点
+      - 狮城节点
+      - 日本节点
+      - 韩国节点
+      - 手动切换
+  - name: 网易音乐
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netease_Music.png
+    type: select
+    include-all: true
+    filter: (?i)网易|音乐|NetEase|Music
+    proxies:
+      - DIRECT
+      - 节点选择
+      - 自动选择
+  - name: FANZA
+    type: select
+    icon: https://p-smith.com/logo/fanza_r18.svg
+    proxies:
+      - 日本(延迟优选)
+      - 日本(故障转移)
+      - 日本(负载轮询)
+      - 日本(负载散列)
+      - 日本节点
+      - 节点选择
+      - 自动选择
+      - DIRECT
+  - name: teracloud
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/cloudflare.svg
+    proxies:
+      - 日本(负载轮询)
+      - 日本(负载散列)
+      - 日本(延迟优选)
+      - 日本(故障转移)
+      - 日本节点
+      - 香港(负载轮询)
+      - 狮城(负载轮询)
+      - 台湾(负载轮询)
+      - 韩国(负载轮询)
+      - 美国(负载轮询)
+      - 节点选择
+      - 自动选择
+      - DIRECT
+  - name: 网盘下载
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Download.png
+    type: select
+    proxies:
+      - 香港(负载轮询)
+      - 香港(延迟优选)
+      - 香港(故障转移)
+      - 香港节点
+      - 日本(负载轮询)
+      - 日本(延迟优选)
+      - 日本(故障转移)
+      - 日本节点
+      - 狮城(负载轮询)
+      - 狮城(延迟优选)
+      - 狮城(故障转移)
+      - 狮城节点
+      - 台湾(负载轮询)
+      - 台湾(延迟优选)
+      - 台湾(故障转移)
+      - 台湾节点
+      - 韩国(负载轮询)
+      - 韩国(延迟优选)
+      - 韩国(故障转移)
+      - 韩国节点
+      - 美国(负载轮询)
+      - 美国(延迟优选)
+      - 美国(故障转移)
+      - 美国节点
+      - ⚖️ 轮询
+      - 节点选择
+      - DIRECT
+  - name: Speedtest
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png
+    type: select
+    proxies:
+      - 节点选择
+      - 手动切换
+      - 自动选择
+      - ⚖️ 轮询
+      - ⚖️ 散列
+      - 狮城节点
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 美国节点
+      - 美国(故障转移)
+      - 韩国节点
+      - 专线节点
+      - 香港(负载轮询)
+      - 日本(负载轮询)
+      - 狮城(负载轮询)
+      - 台湾(负载轮询)
+      - 韩国(负载轮询)
+      - 美国(负载轮询)
+      - DIRECT
+
+  - name: 全球直连
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
+    type: select
+    proxies:
+      - DIRECT
+      - 节点选择
+      - 自动选择
+  - name: 广告拦截
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AdBlack.png
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+  - name: 自定拦截
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AdBlack.png
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+      - 节点选择
+  - name: 应用净化
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hijacking.png
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+  - name: 漏网之鱼
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png
+    type: select
+    proxies:
+      - 节点选择
+      - 手动切换
+      - 自动选择
+      - 香港(负载轮询)
+      - 香港(故障转移)
+      - 日本(负载轮询)
+      - 日本(故障转移)
+      - 狮城(负载轮询)
+      - 狮城(故障转移)
+      - 台湾(负载轮询)
+      - 台湾(故障转移)
+      - 韩国(负载轮询)
+      - 韩国(故障转移)
+      - 美国(负载轮询)
+      - 美国(故障转移)
+      - 香港节点
+      - 台湾节点
+      - 狮城节点
+      - 狮城(延迟优选)
+      - 日本节点
+      - 美国节点
+      - 韩国节点
+      - DIRECT
+  - name: FC2
+    icon: https://images.seeklogo.com/logo-png/42/1/fc2-logo-png_seeklogo-429409.png
+#https://static.fc2id.com/share/image/fc2_logo.png
+    type: select
+    proxies:
+      - 节点选择
+      - 手动切换
+      - 自动选择
+      - ⚖️ 轮询
+      - ⚖️ 散列
+      - 狮城节点
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 美国节点
+      - 美国(故障转移)
+      - 韩国节点
+      - 专线节点
+      - 香港(负载轮询)
+      - 日本(负载轮询)
+      - 狮城(负载轮询)
+      - 台湾(负载轮询)
+      - 韩国(负载轮询)
+      - 美国(负载轮询)
+      - DIRECT
+
+  - name: 香港节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+    include-all: true
+    filter: (?i)港|HK|hk|Hong Kong|HongKong|hongkong
+    type: url-test
+    interval: 300
+    tolerance: 50
+  - name: 香港(延迟优选)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+    type: url-test
+    url: https://www.google.com/generate_204
+    include-all: true
+    filter: (?i)港|HK|hk|Hong Kong|HongKong|hongkong
+    interval: 300
+    tolerance: 50
+  - name: 香港(故障转移)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+    type: fallback
+    url: https://www.google.com/generate_204
+    include-all: true
+    filter: (?i)港|HK|hk|Hong Kong|HongKong|hongkong
+    interval: 300
+    tolerance: 50
+  - name: 香港(负载轮询)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: round-robin
+    include-all: true
+    filter: (?i)港|HK|hk|Hong Kong|HongKong|hongkong
+  - name: 香港(负载散列)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: consistent-hashing
+    include-all: true
+    filter: (?i)港|HK|hk|Hong Kong|HongKong|hongkong
+
+
+  - name: 日本节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+    include-all: true
+    filter: (?i)日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan
+    type: url-test
+    interval: 300
+    tolerance: 50
+
+  - name: 日本(延迟优选)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+    type: url-test
+    url: https://www.google.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: (?i)日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan
+
+  - name: 日本(故障转移)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+    type: fallback
+    url: https://www.google.com/generate_204
+    interval: 300
+    include-all: true
+    filter: (?i)日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan
+
+  - name: 日本(负载轮询)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: round-robin
+    include-all: true
+    filter: (?i)日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan
+
+  - name: 日本(负载散列)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: consistent-hashing
+    include-all: true
+    filter: (?i)日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan
+
+  - name: 美国节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+    include-all: true
+    filter: (?i)(\bUS\b|\bUSA\b|U\.S\.A|United States|UnitedStates|美国|美國|美西|美東|洛杉矶|洛杉磯|圣何塞|聖荷西|西雅图|西雅圖|芝加哥|达拉斯|達拉斯|硅谷|矽谷|俄勒冈|俄勒岡|拉斯维加斯|拉斯維加斯)
+    type: url-test
+    interval: 300
+    tolerance: 50
+
+  - name: 美国(延迟优选)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+    type: url-test
+    url: https://www.google.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: (?i)(\bUS\b|\bUSA\b|U\.S\.A|United States|UnitedStates|美国|美國|美西|美東|洛杉矶|洛杉磯|圣何塞|聖荷西|西雅图|西雅圖|芝加哥|达拉斯|達拉斯|硅谷|矽谷|俄勒冈|俄勒岡|拉斯维加斯|拉斯維加斯)
+
+  - name: 美国(故障转移)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+    type: fallback
+    url: https://www.google.com/generate_204
+    interval: 300
+    include-all: true
+    filter: (?i)(\bUS\b|\bUSA\b|U\.S\.A|United States|UnitedStates|美国|美國|美西|美東|洛杉矶|洛杉磯|圣何塞|聖荷西|西雅图|西雅圖|芝加哥|达拉斯|達拉斯|硅谷|矽谷|俄勒冈|俄勒岡|拉斯维加斯|拉斯維加斯)
+
+  - name: 美国(负载轮询)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: round-robin
+    include-all: true
+    filter: (?i)(\bUS\b|\bUSA\b|U\.S\.A|United States|UnitedStates|美国|美國|美西|美東|洛杉矶|洛杉磯|圣何塞|聖荷西|西雅图|西雅圖|芝加哥|达拉斯|達拉斯|硅谷|矽谷|俄勒冈|俄勒岡|拉斯维加斯|拉斯維加斯)
+
+  - name: 美国(负载散列)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: consistent-hashing
+    include-all: true
+    filter: (?i)(\bUS\b|\bUSA\b|U\.S\.A|United States|UnitedStates|美国|美國|美西|美東|洛杉矶|洛杉磯|圣何塞|聖荷西|西雅图|西雅圖|芝加哥|达拉斯|達拉斯|硅谷|矽谷|俄勒冈|俄勒岡|拉斯维加斯|拉斯維加斯)
+
+  - name: 台湾节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+    include-all: true
+    filter: (?i)(TW|Taiwan|台湾|臺灣|台北|臺北|新北|新北市|台中|臺中|高雄|Kaohsiung)
+    type: url-test
+    interval: 300
+    tolerance: 50
+  - name: 台湾(延迟优选)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+    type: url-test
+    url: https://www.google.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: (?i)(TW|Taiwan|台湾|臺灣|台北|臺北|新北|新北市|台中|臺中|高雄|Kaohsiung)
+
+  - name: 台湾(故障转移)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+    type: fallback
+    url: https://www.google.com/generate_204
+    interval: 300
+    include-all: true
+    filter: (?i)(TW|Taiwan|台湾|臺灣|台北|臺北|新北|新北市|台中|臺中|高雄|Kaohsiung)
+
+  - name: 台湾(负载轮询)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: round-robin
+    include-all: true
+    filter: (?i)(TW|Taiwan|台湾|臺灣|台北|臺北|新北|新北市|台中|臺中|高雄|Kaohsiung)
+
+  - name: 台湾(负载散列)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: consistent-hashing
+    include-all: true
+    filter: (?i)(TW|Taiwan|台湾|臺灣|台北|臺北|新北|新北市|台中|臺中|高雄|Kaohsiung)
+
+  - name: 狮城节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+    include-all: true
+    filter: (?i)(SG|Singapore|新加坡|狮城|獅城|坡|新加坡市)
+    type: url-test
+    interval: 300
+    tolerance: 50
+
+  - name: 狮城(延迟优选)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+    type: url-test
+    url: https://www.google.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: (?i)(SG|Singapore|新加坡|狮城|獅城|坡|新加坡市)
+
+  - name: 狮城(故障转移)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+    type: fallback
+    url: https://www.google.com/generate_204
+    interval: 300
+    include-all: true
+    filter: (?i)(SG|Singapore|新加坡|狮城|獅城|坡|新加坡市)
+
+  - name: 狮城(负载轮询)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: round-robin
+    include-all: true
+    filter: (?i)(SG|Singapore|新加坡|狮城|獅城|坡|新加坡市)
+
+  - name: 狮城(负载散列)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: consistent-hashing
+    include-all: true
+    filter: (?i)(SG|Singapore|新加坡|狮城|獅城|坡|新加坡市)
+
+  - name: 韩国节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
+    include-all: true
+    filter: (?i)(KR|Korea|KOR|韩国|韓国|韓國|首尔|首爾|釜山|Busan)
+    type: url-test
+    interval: 300
+    tolerance: 50
+
+  - name: 韩国(延迟优选)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
+    type: url-test
+    url: https://www.google.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: (?i)(KR|Korea|KOR|韩国|韓国|韓國|首尔|首爾|釜山|Busan)
+
+  - name: 韩国(故障转移)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
+    type: fallback
+    url: https://www.google.com/generate_204
+    interval: 300
+    include-all: true
+    filter: (?i)(KR|Korea|KOR|韩国|韓国|韓國|首尔|首爾|釜山|Busan)
+
+  - name: 韩国(负载轮询)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: round-robin
+    include-all: true
+    filter: (?i)(KR|Korea|KOR|韩国|韓国|韓國|首尔|首爾|釜山|Busan)
+
+  - name: 韩国(负载散列)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    strategy: consistent-hashing
+    include-all: true
+    filter: (?i)(KR|Korea|KOR|韩国|韓国|韓國|首尔|首爾|釜山|Busan)
+
+  - name: 澳大利亚节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Australia.png
+    include-all: true
+    filter: (?i)(AU|AUS|Australia|AUSTRALIA|澳大利亚|澳洲|澳大利亞|悉尼|Sydney|墨尔本|Melbourne|布里斯班|Brisbane|珀斯|Perth)
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+
+  - name: 澳大利亚(延迟优选)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Australia.png
+    type: url-test
+    url: https://www.google.com/generate_204
+    interval: 300
+    lazy: true
+    tolerance: 50
+    include-all: true
+    filter: (?i)(AU|AUS|Australia|AUSTRALIA|澳大利亚|澳洲|澳大利亞|悉尼|Sydney|墨尔本|Melbourne|布里斯班|Brisbane|珀斯|Perth)
+
+  - name: 澳大利亚(故障转移)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Australia.png
+    type: fallback
+    url: https://www.google.com/generate_204
+    interval: 300
+    lazy: true
+    include-all: true
+    filter: (?i)(AU|AUS|Australia|AUSTRALIA|澳大利亚|澳洲|澳大利亞|悉尼|Sydney|墨尔本|Melbourne|布里斯班|Brisbane|珀斯|Perth)
+
+  - name: 澳大利亚(负载轮询)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Australia.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    lazy: true
+    strategy: round-robin
+    include-all: true
+    filter: (?i)(AU|AUS|Australia|AUSTRALIA|澳大利亚|澳洲|澳大利亞|悉尼|Sydney|墨尔本|Melbourne|布里斯班|Brisbane|珀斯|Perth)
+
+  - name: 澳大利亚(负载散列)
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Australia.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    lazy: true
+    strategy: consistent-hashing
+    include-all: true
+    filter: (?i)(AU|AUS|Australia|AUSTRALIA|澳大利亚|澳洲|澳大利亞|悉尼|Sydney|墨尔本|Melbourne|布里斯班|Brisbane|珀斯|Perth)
+
+  - name: 新西兰节点
+    icon: https://flagcdn.com/w80/nz.png
+    include-all: true
+    filter: (?i)(NZ|NZL|NewZealand|New_Zealand|New%20Zealand|新西兰|紐西蘭|奥克兰|Auckland|惠灵顿|Wellington|基督城|Christchurch)
+    type: url-test
+    url: https://www.google.com/generate_204
+    interval: 300
+    lazy: true
+    tolerance: 50
+
+  - name: 新西兰(延迟优选)
+    icon: https://flagcdn.com/w80/nz.png
+    type: url-test
+    url: https://www.google.com/generate_204
+    interval: 300
+    lazy: true
+    tolerance: 50
+    include-all: true
+    filter: (?i)(NZ|NZL|NewZealand|New_Zealand|New%20Zealand|新西兰|紐西蘭|奥克兰|Auckland|惠灵顿|Wellington|基督城|Christchurch)
+
+  - name: 新西兰(故障转移)
+    icon: https://flagcdn.com/w80/nz.png
+    type: fallback
+    url: https://www.google.com/generate_204
+    interval: 300
+    lazy: true
+    include-all: true
+    filter: (?i)(NZ|NZL|NewZealand|New_Zealand|New%20Zealand|新西兰|紐西蘭|奥克兰|Auckland|惠灵顿|Wellington|基督城|Christchurch)
+
+  - name: 新西兰(负载轮询)
+    icon: https://flagcdn.com/w80/nz.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    lazy: true
+    strategy: round-robin
+    include-all: true
+    filter: (?i)(NZ|NZL|NewZealand|New_Zealand|New%20Zealand|新西兰|紐西蘭|奥克兰|Auckland|惠灵顿|Wellington|基督城|Christchurch)
+
+  - name: 新西兰(负载散列)
+    icon: https://flagcdn.com/w80/nz.png
+    type: load-balance
+    url: https://www.google.com/generate_204
+    interval: 300
+    lazy: true
+    strategy: consistent-hashing
+    include-all: true
+    filter: (?i)(NZ|NZL|NewZealand|New_Zealand|New%20Zealand|新西兰|紐西蘭|奥克兰|Auckland|惠灵顿|Wellington|基督城|Christchurch)
+
+  - name: 印度节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/India.png
+    include-all: true
+    filter: (?i)印度|🇮🇳|IN|India
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+  - name: 英国节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
+    include-all: true
+    filter: 英国|GB|🇬🇧|英國|UK|U K|uk|u k|大不列颠|Great Britain|伦敦|London
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+  - name: 加拿大节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Canada.png
+    include-all: true
+    filter: (?i)加拿大|CA|🇨🇦|Canada|ca|CANADA|canada|C A|多伦多|多倫多|Toronto|温哥华|溫哥華|Vancouver|渥太华|渥太華|Ottawa
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+
+  - name: 泰国节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Thailand.png
+    include-all: true
+    filter: (?i)泰国|TH|🇹🇭|THA|th|T H|泰國
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+  - name: 越南节点
+    icon: https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Flag_of_Vietnam.svg/1920px-Flag_of_Vietnam.svg.png
+    include-all: true
+    filter: (?i)越南|VN|🇻🇳|vn|V N
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+  - name: 土耳其节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Turkey.png
+    include-all: true
+    filter: (?i)土耳其|TURKEY|Turkey|turkey|伊斯坦布尔|安塔利亚|安卡拉
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+  - name: 俄罗斯节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Russia.png
+    include-all: true
+    filter: (?i)俄罗斯|RU|🇷🇺|Russia|russia|俄羅斯|莫斯科|Moscow
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+  - name: 乌克兰节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Ukraine.png
+    include-all: true
+    filter: (?i)乌克兰|UA|🇺🇦|Ukraine|ukraine|烏克蘭|基辅|Kyiv
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+  - name: 德国节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Germany.png
+    include-all: true
+    filter: (?i)德国|DE|🇩🇪|BRD|D E|FRG|Germany|德國|柏林|Berlin|汉堡|Hamburg|慕尼黑|Munich|法兰克福|Frankfurt|科隆|Cologne|汉诺威|Hannover|不来梅|Bremen|斯图加特|Stuttgart|多特蒙德|Dortmund|德累斯顿|Dresden|杜塞尔多夫|Dusseldorf|纽伦堡|Nuremberg|Nürnberg
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+  - name: 法国节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/France.png
+    include-all: true
+    filter: (?i)法国|🇫🇷|France|france|法國|French|巴黎|Paris|马赛|Marseille|波尔多|Bordeaux
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+  - name: 专线节点
+    icon: https://em-content.zobj.net/source/google/313/bullet-train_1f685.png
+    include-all: true
+    filter: (?i)专线|深港|中港|IEPL|IPLC|專線|專綫
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+  - name: 原生or流媒体
+    icon: https://media.npr.org/assets/img/2024/01/31/lk_streaming-services_grid1_wide-de87c91fae6166c4363c65d50062c9a83d95dbc3.png
+    include-all: true
+    filter: (?i)原生|流媒体
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+  - name: 其他国家节点
+    icon: https://www.pngplay.com/wp-content/uploads/10/United-Nations-Flag-Transparent-PNG.png
+    include-all: true
+    filter: (?i)马来西亚|菲律宾|印度尼西亚|尼日利亚|巴西|意大利|瑞典|荷兰|西班牙|冰岛
+    type: url-test
+    interval: 300
+    lazy: true
+    tolerance: 50
+  - name: 奈飞节点
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflix.png
+    include-all: true
+    filter: (?i)NF|奈飞|解锁|Netflix|NETFLIX|Media
+    type: select
+    lazy: true
+
+rule-providers:
+  GitHub:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/GitHub.list
+    #https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Github.list
+    path: ./ruleset/GitHub.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  TikTok:
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.list
+    path: ./ruleset/TikTok.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  LocalAreaNetwork:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list
+    path: ./ruleset/LocalAreaNetwork.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  UnBan:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/UnBan.list
+    #https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list
+    path: ./ruleset/UnBan.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  BanAD:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list
+    path: ./ruleset/BanAD.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  BanProgramAD:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list
+    path: ./ruleset/BanProgramAD.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Google:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Google.list
+    path: ./ruleset/Google.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  GoogleFCM:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
+    path: ./ruleset/GoogleFCM.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  GoogleCN:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/GoogleCN.list
+    path: ./ruleset/GoogleCN.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  SteamCN:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list
+    path: ./ruleset/SteamCN.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Bing:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Bing.list
+    path: ./ruleset/Bing.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  OneDrive:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/OneDrive.list
+    path: ./ruleset/OneDrive.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Microsoft:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list
+    path: ./ruleset/Microsoft.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Apple:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Apple.list
+    path: ./ruleset/Apple.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Telegram:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Telegram.list
+    path: ./ruleset/Telegram.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  AIHub:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/AI.list
+    #https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list
+    path: ./ruleset/Ai.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  ChatGPT:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/ChatGPT.list
+    path: ./ruleset/ChatGPT.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Gemini:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Gemini.list
+    path: ./ruleset/Gemini.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  NetEaseMusic:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/NetEaseMusic.list
+    path: ./ruleset/NetEaseMusic.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Epic:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Epic.list
+    path: ./ruleset/Epic.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Origin:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Origin.list
+    path: ./ruleset/Origin.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Sony:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Sony.list
+    path: ./ruleset/Sony.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Steam:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Steam.list
+    path: ./ruleset/Steam.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Nintendo:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Nintendo.list
+    path: ./ruleset/Nintendo.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  YouTube:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list
+    path: ./ruleset/YouTube.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Netflix:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list
+    path: ./ruleset/Netflix.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Bahamut:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bahamut.list
+    path: ./ruleset/Bahamut.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  BilibiliHMT:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list
+    path: ./ruleset/BilibiliHMT.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Bilibili:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bilibili.list
+    path: ./ruleset/Bilibili.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  ChinaMedia:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaMedia.list
+    path: ./ruleset/ChinaMedia.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  ProxyMedia:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list
+    path: ./ruleset/ProxyMedia.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  ProxyGFWlist:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list
+    path: ./ruleset/ProxyGFWlist.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  ChinaDomain:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/ChinaDomain.list
+    #https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list
+    path: ./ruleset/ChinaDomain.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  ChinaCompanyIp:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list
+    path: ./ruleset/ChinaCompanyIp.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Download:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Download.list
+    path: ./ruleset/Download.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  FANZA:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/FANZA.list
+    path: ./ruleset/FANZA.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  teracloud:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/teracloud.list
+    path: ./ruleset/teracloud.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Cryptocurrency:
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Cryptocurrency/Cryptocurrency.list
+    path: ./ruleset/Cryptocurrency.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Javporn:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Javporn.list
+    #https://raw.githubusercontent.com/jczczy/self-rule/main/Javporn.yaml
+    path: ./ruleset/Javporn.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  #AllCountries:
+    #url: https://raw.githubusercontent.com/jczczy/self-rule/main/all_country_rules.list
+    #path: ./ruleset/all_country_rules.list
+    #behavior: classical
+    #interval: 86400
+    #format: text
+    #type: http
+  Twitter:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Twitter.list
+    path: ./ruleset/Twitter.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Facebook:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Facebook.list
+    path: ./ruleset/Facebook.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Instagram:
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Instagram.list
+    path: ./ruleset/Instagram.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Speedtest_DNSTest:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Speedtest_DNSTest.list
+    path: ./ruleset/Speedtest_DNSTest.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  NetDisk_Download:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/NetDisk_Download.list
+    path: ./ruleset/NetDisk_Download.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  ChinaIPs:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/ChinaIPs.list
+    #https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaIPs/ChinaIPs.list
+    #https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaIPs/ChinaIPs.list
+    path: ./ruleset/ChinaIPs.list
+    behavior: classical  # 必须声明为 ipcidr，代表纯 IP 网段列表
+    interval: 86400
+    format: text
+    type: http
+  Custom-Proxy:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Custom-Proxy.list
+    path: ./ruleset/Custom-Proxy.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  FC2:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/FC2.list
+    path: ./ruleset/FC2.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  Custom-AdBlock:
+    url: https://raw.githubusercontent.com/jczczy/self-rule/main/Custom-AdBlock.list
+    path: ./ruleset/Custom-AdBlock.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+
+rules:
+# ==================================================
+# 0. 玄武安全卫士相关进程与域名拦截
+#    拦截玄武安全卫士及其相关组件的网络连接。
+#
+#    配置要求：
+#    - find-process-mode: always 平常家用是strict
+#    - 以下规则必须放在 rules: 的最前面
+#    - 必须位于 GEOIP,LAN,DIRECT 及所有 RULE-SET 之前
+#    - 追加到现有 rules:，禁止重复声明 rules:
+#    - 不要使用 +rules:
+# ==================================================
+  - PROCESS-NAME,xclient.exe,REJECT
+  - PROCESS-NAME,xlauncher.exe,REJECT
+  - PROCESS-NAME,xcom.exe,REJECT
+  - PROCESS-NAME,xcomu.exe,REJECT
+  - PROCESS-NAME,xcomw.exe,REJECT
+  - DOMAIN,www.coldewsoft.com,REJECT
+  - DOMAIN,shunxi.coldewsoft.com,REJECT
+  - DOMAIN,sxclient.coldewsoft.com,REJECT
+  - DOMAIN,ocsp.verisign.com,REJECT
+  - DOMAIN,csc3-2009-2-crl.verisign.com,REJECT
+  - DOMAIN-SUFFIX,coldewsoft.com,REJECT
+
+# 优先匹配局域网和私有IP，强制直连
+  - GEOIP,LAN,DIRECT
+  - IP-CIDR,113.29.230.78/32,DIRECT  # 把这个具体的 IP 锁死在最顶部直连
+#  - IP-CIDR,113.29.0.0/16,DIRECT     # 顺便把整个联通子网也锁死在直连
+
+  # 补充国内 Speedtest 测速及常用国内测试域名直连
+  - DOMAIN-SUFFIX,mhlnf.cn,狮城(故障转移)
+  - DOMAIN-SUFFIX,speedtest.cn,DIRECT
+  - DOMAIN-SUFFIX,ip138.com,DIRECT
+  - DOMAIN-SUFFIX,ip.sb,DIRECT
+  # --------------------------------------------------
+  # 1. 最高优先级：测速与 DNS 泄漏检测规则
+  # --------------------------------------------------
+  - "RULE-SET,Speedtest_DNSTest,Speedtest"
+
+  # --------------------------------------------------
+  # 2. 自定义屏蔽、软件拦截与特定直连
+  # --------------------------------------------------
+  - DOMAIN-KEYWORD,corel,REJECT
+  - PROCESS-NAME,BlazingBeaks.exe,REJECT
+  - DOMAIN-SUFFIX,mc.corel.com,REJECT
+  - DOMAIN-SUFFIX,apps.corel.com,REJECT
+  - DOMAIN-SUFFIX,origin-mc.corel.com,REJECT
+  - DOMAIN-SUFFIX,iws.corel.com,REJECT
+  - DOMAIN-SUFFIX,compute-1.amazonaws.com,REJECT
+  - DOMAIN-SUFFIX,ipm.corel.com,REJECT
+  - DOMAIN-SUFFIX,dev1.ipm.corel.public.corel.net,REJECT
+  - PROCESS-NAME,CorelDRW.exe,REJECT
+  - DOMAIN-SUFFIX,coreldrawchina.com,REJECT
+  - DOMAIN-SUFFIX,teracloud.jp,teracloud
+  - DOMAIN-SUFFIX,infini-cloud.net,teracloud
+  - DOMAIN-SUFFIX,dmm.co.jp,FANZA
+
+
+
+  # 自定义手动切换与代理白名单
+  - DOMAIN-SUFFIX,falcosafe.top,节点选择
+  - DOMAIN-KEYWORD,xingcloud,手动切换
+  - DOMAIN-KEYWORD,xingclouds,手动切换
+  - DOMAIN-KEYWORD,hktixcloud,手动切换
+  - DOMAIN-SUFFIX,hktixcloud.pwzvd.cn,手动切换
+  - DOMAIN-SUFFIX,pwzvd.cn,手动切换
+  - DOMAIN-SUFFIX,xingclouds.pwzvd.cn,手动切换
+  - DOMAIN-SUFFIX,falco.pwzvd.cn,手动切换
+  - DOMAIN-KEYWORD,falco,手动切换
+  - DOMAIN-KEYWORD,pwzvd,手动切换
+  - DOMAIN-KEYWORD,zhousijiasu,手动切换
+  - DOMAIN-KEYWORD,hongxingdl,手动切换
+  - DOMAIN-SUFFIX,binance.com,Cryptocurrency
+  - DOMAIN-KEYWORD,binance,Cryptocurrency
+
+  # ChatGPT 专项规则
+
+  # --------------------------------------------------
+  # 3. 庞大广告拦截黑洞 (REJECT 区域 - 完整保留)
+  # --------------------------------------------------
+  - "RULE-SET,BanAD,广告拦截"
+  - "RULE-SET,Custom-AdBlock,自定拦截"
+  - "RULE-SET,BanProgramAD,应用净化"
+  # --------------------------------------------------
+  # 4. 标准服务规则集与 GitHub (GitHub 提前优化)
+  # --------------------------------------------------
+  - "RULE-SET,GitHub,GitHub"
+
+  # ===== Google 相关（集中）=====
+  # Chrome 更新包下载：必须在 UnBan 之前，否则会被 UnBan 抢去直连
+#  - DOMAIN-SUFFIX,dl.google.com,电报消息
+#  - DOMAIN-SUFFIX,edgedl.me.gvt1.com,电报消息
+  # Gemini：必须在 google.com 规则之前
+  - "RULE-SET,ChatGPT,ChatGPT"
+  - "RULE-SET,Gemini,Gemini"
+  # FCM 推送：GoogleFCM.list 已含全部 18 个域名 + 26 个 IP，内联重复已删
+  - "RULE-SET,GoogleFCM,谷歌FCM"
+  # 国内直连：必须在 google.com 规则之前
+  - "RULE-SET,GoogleCN,全球直连"
+  # 谷歌全量：Google.list（自托管，含 google.com 及 706 个谷歌域名）
+  - "RULE-SET,Google,油管视频"
+  - "RULE-SET,AIHub,AIHub"
+  - "RULE-SET,Custom-Proxy,节点选择"
+  - "RULE-SET,LocalAreaNetwork,全球直连"
+  - "RULE-SET,UnBan,全球直连"
+  - "RULE-SET,FANZA,FANZA"
+  - "RULE-SET,teracloud,teracloud"
+  - "RULE-SET,Cryptocurrency,Cryptocurrency"
+  - "RULE-SET,Javporn,Javporn"
+  - "RULE-SET,FC2,FC2"
+  - "RULE-SET,SteamCN,全球直连"
+  - "RULE-SET,Bing,微软Bing"
+  - "RULE-SET,OneDrive,微软云盘"
+  - "RULE-SET,Microsoft,微软服务"
+  - "RULE-SET,Apple,苹果服务"
+  - "RULE-SET,Telegram,电报消息"
+  - "RULE-SET,Facebook,Facebook"
+  - "RULE-SET,Instagram,Instagram"
+  - "RULE-SET,TikTok,TikTok"
+  - "RULE-SET,Twitter,推特"
+  - "RULE-SET,NetEaseMusic,网易音乐"
+  - "RULE-SET,Epic,游戏平台"
+  - "RULE-SET,Origin,游戏平台"
+  - "RULE-SET,Sony,游戏平台"
+  - "RULE-SET,Steam,游戏平台"
+  - "RULE-SET,Nintendo,游戏平台"
+  - "RULE-SET,YouTube,油管视频"
+  - DOMAIN-KEYWORD,google,油管视频
+  - "RULE-SET,Netflix,奈飞视频"
+  - "RULE-SET,Bahamut,巴哈姆特"
+  - "RULE-SET,BilibiliHMT,哔哩哔哩"
+  - "RULE-SET,Bilibili,哔哩哔哩"
+  - "RULE-SET,NetDisk_Download,网盘下载"
+  # --------------------------------------------------
+  # 5. 其他规则集兜底
+  # --------------------------------------------------
+  - "RULE-SET,ProxyMedia,国外媒体"
+  - "RULE-SET,ChinaDomain,全球直连"
+  - "RULE-SET,ChinaMedia,国内媒体"
+  - "RULE-SET,ChinaCompanyIp,全球直连,no-resolve"
+  - "RULE-SET,Download,全球直连"
+  - "GEOIP,CN,全球直连"
+  - "RULE-SET,ChinaIPs,DIRECT,no-resolve"
+  # --------------------------------------------------
+  # 6. 各国家/地区策略组后缀匹配（已推后至 GEOIP,CN 之后防止误伤）
+  # --------------------------------------------------
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - DOMAIN-SUFFIX,hk,香港节点
+  - DOMAIN-SUFFIX,mo,香港节点
+  - DOMAIN-SUFFIX,tw,台湾节点
+  - DOMAIN-SUFFIX,jp,日本节点
+  - DOMAIN-SUFFIX,kr,韩国节点
+  - DOMAIN-SUFFIX,sg,狮城节点
+  - DOMAIN-SUFFIX,my,狮城节点
+  - DOMAIN-SUFFIX,th,狮城节点
+  - DOMAIN-SUFFIX,vn,狮城节点
+  - DOMAIN-SUFFIX,id,狮城节点
+  - DOMAIN-SUFFIX,ph,狮城节点
+  - DOMAIN-SUFFIX,us,美国节点
+  - DOMAIN-SUFFIX,ca,加拿大节点
+  - DOMAIN-SUFFIX,mx,美国节点
+  - DOMAIN-SUFFIX,br,美国节点
+  - DOMAIN-SUFFIX,ar,美国节点
+  - DOMAIN-SUFFIX,uk,英国节点
+  - DOMAIN-SUFFIX,de,德国节点
+  - DOMAIN-SUFFIX,fr,法国节点
+  - DOMAIN-SUFFIX,ru,俄罗斯节点
+  - DOMAIN-SUFFIX,nl,德国节点
+  - DOMAIN-SUFFIX,eu,德国节点
+  - DOMAIN-SUFFIX,au,澳大利亚节点
+  - DOMAIN-SUFFIX,nz,新西兰节点
+
+  # --------------------------------------------------
+  # 7. 最终兜底
+  # --------------------------------------------------
+  - "RULE-SET,ProxyGFWlist,节点选择"
+  - "MATCH,漏网之鱼"
