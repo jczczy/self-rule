@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 12633c901949d7bc63715675bd38a1ab894d8e9b)
 # ============================================================
 # Clash Verge Rev 覆写 —— 现用版 —— 健康检查补齐版
 # 来源：GitHub jczczy/self-rule 的 Merge.yaml
@@ -1653,6 +1654,8 @@ rules:
   - "RULE-SET,Bahamut,巴哈姆特"
   - "RULE-SET,BilibiliHMT,哔哩哔哩"
   - "RULE-SET,Bilibili,哔哩哔哩"
+  # PikPak 下载/播放直链直连省流量；登录/地区检测/API 域名由 NetDisk_Download 表走代理
+  - DOMAIN-REGEX,^(dl|vod)[a-z0-9-]*\.mypikpak\.(com|net)$,DIRECT
   - "RULE-SET,NetDisk_Download,网盘下载"
   # --------------------------------------------------
   # 5. 其他规则集兜底
@@ -1662,7 +1665,7 @@ rules:
   - "RULE-SET,ChinaMedia,国内媒体"
   - "RULE-SET,ChinaCompanyIp,全球直连,no-resolve"
   - "RULE-SET,Download,全球直连"
-  - "GEOIP,CN,全球直连"
+  - "GEOIP,CN,全球直连,no-resolve"  # 加 no-resolve：域名连接不再为判 CN 触发解析，避免腾讯/阿里海外云 IP 被误判直连（如 PikPak）
   - "RULE-SET,ChinaIPs,DIRECT,no-resolve"
   # --------------------------------------------------
   # 6. 各国家/地区策略组后缀匹配（已推后至 GEOIP,CN 之后防止误伤）
