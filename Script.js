@@ -1,12 +1,13 @@
 // ============================================================
 // Clash Verge Rev 共存版增强版 —— 通用版（上传 GitHub 改名 Script.js，现用/网吧共用）
-// 配对覆写：Merge.yaml / Merge-2026-12-09-ForCyberCafe.yaml
-// 分工：覆写保留全部代码；脚本只过滤信息节点，不接管
-//       proxy-groups / rule-providers / rules。
-// 增强内容（相对 Script-20261211-1049.js）：
-//       1. 过滤日志（console.log，Verge 界面可见）
-//       2. 白名单 keepPattern（默认留空不启用）
-// 三个增强版脚本逻辑完全一致，仅文件头标注不同。
+// 配对覆写：Merge.yaml / Merge-2026-12-09-ForCyberCafe.yaml（健康检查 url 已在 Merge 内补齐）
+// 分工：覆写保留全部代码；脚本不接管 proxy-groups /
+//       rule-providers / rules，只做下面四件事：
+//       1. 过滤信息节点（手写/payload/provider exclude-filter/组引用）
+//       2. 过滤日志 + 白名单 keepPattern（默认留空）
+//       3. 去重（组引用、规则的完全重复项只留第一条）
+//       4. 配置自检警告（只警告不改动，写脚本控制台日志）
+// 三个脚本逻辑完全一致，仅文件头标注不同。
 // 本地落地文件名：profiles\Script.js
 // ============================================================
 
@@ -130,6 +131,72 @@ function main(config, profileName) {
   if (keepRegex) {
     console.log("[信息节点过滤] 白名单已启用: " + keepPattern + "（对 provider 节点无效）");
   }
+
+  // 5. 去重：策略组显式引用、规则列表里的完全重复项只留第一条
+  var deduped = 0;
+  if (Array.isArray(config["proxy-groups"])) {
+    config["proxy-groups"].forEach(function (group) {
+      if (!group || !Array.isArray(group.proxies)) return;
+      var seen = {};
+      group.proxies = group.proxies.filter(function (name) {
+        if (seen[name]) { deduped++; return false; }
+        seen[name] = true;
+        return true;
+      });
+    });
+  }
+  if (Array.isArray(config.rules)) {
+    var seenRules = {};
+    config.rules = config.rules.filter(function (rule) {
+      if (seenRules[rule]) { deduped++; return false; }
+      seenRules[rule] = true;
+      return true;
+    });
+  }
+
+  // 6. 配置自检（只警告不改动）：规则指向不存在的组、
+  //    RULE-SET 引用不存在的 provider、组 use 不存在的 provider、组重名
+  var warnings = [];
+  var groupCount = {};
+  if (Array.isArray(config["proxy-groups"])) {
+    config["proxy-groups"].forEach(function (group) {
+      if (group && typeof group.name === "string") {
+        groupCount[group.name] = (groupCount[group.name] || 0) + 1;
+      }
+    });
+    Object.keys(groupCount).forEach(function (name) {
+      if (groupCount[name] > 1) warnings.push("策略组重名: " + name);
+    });
+    config["proxy-groups"].forEach(function (group) {
+      if (!group || !Array.isArray(group.use)) return;
+      group.use.forEach(function (providerName) {
+        if (!providers || !providers[providerName]) {
+          warnings.push("组 " + group.name + " use 了不存在的 provider: " + providerName);
+        }
+      });
+    });
+  }
+  if (Array.isArray(config.rules)) {
+    var ruleProviders = config["rule-providers"] || {};
+    config.rules.forEach(function (rule) {
+      if (typeof rule !== "string") return;
+      var parts = rule.split(",");
+      if (parts[0] === "RULE-SET" && !ruleProviders[parts[1]]) {
+        warnings.push("RULE-SET 引用不存在的 provider: " + parts[1]);
+      }
+      var target = parts[parts.length - 1];
+      if (target === "no-resolve") target = parts[parts.length - 2];
+      if (target && !groupNames[target] && !builtins[target]) {
+        // 目标也可能是节点名，只记录不拦截
+        warnings.push("规则目标不是策略组/内置项（可能是节点名）: " + rule);
+      }
+    });
+  }
+  console.log(
+    "[配置增强] 去重 " + deduped + " 项" +
+    " | 自检警告 " + warnings.length + " 条" +
+    (warnings.length ? ": " + warnings.join("; ") : "")
+  );
 
   return config;
 }
