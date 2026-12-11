@@ -1,3 +1,13 @@
+# ============================================================
+# Clash Verge Rev 覆写 —— 现用版 —— 健康检查补齐版
+# 来源：GitHub jczczy/self-rule 的 Merge.yaml
+# 改动：给 21 个缺 url 的 url-test 组补
+#       url: https://www.google.com/generate_204
+#       （与文件内其他自动组一致，插在 type 行之后）
+#       其余内容与原文件逐字一致，含原注释。
+# 上传时覆盖原路径：Merge.yaml
+# ============================================================
+
 # 1. 流量嗅探核心配置（核心保留）
 sniffer:
   enable: true
@@ -168,6 +178,7 @@ proxy-groups:
   - name: 自动选择
     icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
     type: url-test
+    url: https://www.google.com/generate_204
     include-all: true
     interval: 300
     tolerance: 50
@@ -702,6 +713,7 @@ proxy-groups:
     include-all: true
     filter: (?i)港|HK|hk|Hong Kong|HongKong|hongkong
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     tolerance: 50
   - name: 香港(延迟优选)
@@ -743,6 +755,7 @@ proxy-groups:
     include-all: true
     filter: (?i)日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     tolerance: 50
 
@@ -786,6 +799,7 @@ proxy-groups:
     include-all: true
     filter: (?i)(\bUS\b|\bUSA\b|U\.S\.A|United States|UnitedStates|美国|美國|美西|美東|洛杉矶|洛杉磯|圣何塞|聖荷西|西雅图|西雅圖|芝加哥|达拉斯|達拉斯|硅谷|矽谷|俄勒冈|俄勒岡|拉斯维加斯|拉斯維加斯)
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     tolerance: 50
 
@@ -829,6 +843,7 @@ proxy-groups:
     include-all: true
     filter: (?i)(TW|Taiwan|台湾|臺灣|台北|臺北|新北|新北市|台中|臺中|高雄|Kaohsiung)
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     tolerance: 50
   - name: 台湾(延迟优选)
@@ -871,6 +886,7 @@ proxy-groups:
     include-all: true
     filter: (?i)(SG|Singapore|新加坡|狮城|獅城|坡|新加坡市)
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     tolerance: 50
 
@@ -914,6 +930,7 @@ proxy-groups:
     include-all: true
     filter: (?i)(KR|Korea|KOR|韩国|韓国|韓國|首尔|首爾|釜山|Busan)
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     tolerance: 50
 
@@ -957,6 +974,7 @@ proxy-groups:
     include-all: true
     filter: (?i)(AU|AUS|Australia|AUSTRALIA|澳大利亚|澳洲|澳大利亞|悉尼|Sydney|墨尔本|Melbourne|布里斯班|Brisbane|珀斯|Perth)
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1054,6 +1072,7 @@ proxy-groups:
     include-all: true
     filter: (?i)印度|🇮🇳|IN|India
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1062,6 +1081,7 @@ proxy-groups:
     include-all: true
     filter: 英国|GB|🇬🇧|英國|UK|U K|uk|u k|大不列颠|Great Britain|伦敦|London
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1070,6 +1090,7 @@ proxy-groups:
     include-all: true
     filter: (?i)加拿大|CA|🇨🇦|Canada|ca|CANADA|canada|C A|多伦多|多倫多|Toronto|温哥华|溫哥華|Vancouver|渥太华|渥太華|Ottawa
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1079,6 +1100,7 @@ proxy-groups:
     include-all: true
     filter: (?i)泰国|TH|🇹🇭|THA|th|T H|泰國
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1087,6 +1109,7 @@ proxy-groups:
     include-all: true
     filter: (?i)越南|VN|🇻🇳|vn|V N
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1095,6 +1118,7 @@ proxy-groups:
     include-all: true
     filter: (?i)土耳其|TURKEY|Turkey|turkey|伊斯坦布尔|安塔利亚|安卡拉
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1103,6 +1127,7 @@ proxy-groups:
     include-all: true
     filter: (?i)俄罗斯|RU|🇷🇺|Russia|russia|俄羅斯|莫斯科|Moscow
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1111,6 +1136,7 @@ proxy-groups:
     include-all: true
     filter: (?i)乌克兰|UA|🇺🇦|Ukraine|ukraine|烏克蘭|基辅|Kyiv
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1119,6 +1145,7 @@ proxy-groups:
     include-all: true
     filter: (?i)德国|DE|🇩🇪|BRD|D E|FRG|Germany|德國|柏林|Berlin|汉堡|Hamburg|慕尼黑|Munich|法兰克福|Frankfurt|科隆|Cologne|汉诺威|Hannover|不来梅|Bremen|斯图加特|Stuttgart|多特蒙德|Dortmund|德累斯顿|Dresden|杜塞尔多夫|Dusseldorf|纽伦堡|Nuremberg|Nürnberg
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1127,6 +1154,7 @@ proxy-groups:
     include-all: true
     filter: (?i)法国|🇫🇷|France|france|法國|French|巴黎|Paris|马赛|Marseille|波尔多|Bordeaux
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1135,6 +1163,7 @@ proxy-groups:
     include-all: true
     filter: (?i)专线|深港|中港|IEPL|IPLC|專線|專綫
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1143,6 +1172,7 @@ proxy-groups:
     include-all: true
     filter: (?i)原生|流媒体
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -1151,6 +1181,7 @@ proxy-groups:
     include-all: true
     filter: (?i)马来西亚|菲律宾|印度尼西亚|尼日利亚|巴西|意大利|瑞典|荷兰|西班牙|冰岛
     type: url-test
+    url: https://www.google.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
