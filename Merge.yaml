@@ -1701,5 +1701,12 @@ rules:
   # --------------------------------------------------
   # 7. 最终兜底
   # --------------------------------------------------
+  # DNS 上游路由：主用/备用走狮城，国内引导 DNS 直连
+  - "IP-CIDR,1.1.1.1/32,狮城节点,no-resolve"
+  - "IP-CIDR,8.8.8.8/32,狮城节点,no-resolve"
+  - "DOMAIN,dns.quad9.net,狮城节点"
+  - "DOMAIN,cloudflare-dns.com,狮城节点"
+  - "IP-CIDR,223.5.5.5/32,DIRECT,no-resolve"
+  - "IP-CIDR,120.53.53.53/32,DIRECT,no-resolve"
   - "RULE-SET,ProxyGFWlist,节点选择"
   - "MATCH,漏网之鱼"
