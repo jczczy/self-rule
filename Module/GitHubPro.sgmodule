@@ -1,7 +1,7 @@
 #!name=🅶🅸🆃🅷🅴🅻🅿 功能增强（优化版）
 #!desc=仅保留 iOS 页面防自动缩放；移除私库访问与语言限制解除，MITM 不再解密 *.githubusercontent.com，避免打断 GeoLite2 等 raw 文件下载
 #!arguments=GitHub禁止缩放:true
-#!arguments-desc=\n\n防止 iOS GitHub 页面中的输入框及代码编辑器触发自动缩放，默认启用；仅处理 GitHub 仓库页面，排除 raw 与 releases/download 下载路径
+#!arguments-desc=GitHub 禁止缩放：防止 iOS GitHub 页面中的输入框及代码编辑器触发自动缩放，默认启用；仅处理 GitHub 仓库页面，排除 raw 与 releases/download 下载路径
 #!author=LOWERTOP（优化版 by jczczy）
 #!homepage=https://github.com/jczczy/self-rule
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/github_00.png
