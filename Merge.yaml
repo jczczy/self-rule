@@ -1654,7 +1654,7 @@ rules:
   - "RULE-SET,BilibiliHMT,哔哩哔哩"
   - "RULE-SET,Bilibili,哔哩哔哩"
   # PikPak 下载/播放直链直连省流量；登录/地区检测/API 域名由 NetDisk_Download 表走代理
-  - DOMAIN-REGEX,^(dl|vod|hub)[a-z0-9-]*\.(mypikpak\.(com|net)|pickpackapp\.com|pikpak\.me|pikpakdrive\.com)$,DIRECT
+  - DOMAIN-REGEX,^(dl|vod|hub)[a-z0-9-]*(\.[a-z0-9-]+)*\.(mypikpak\.(com|net)|pickpackapp\.com|pikpak\.me|pikpakdrive\.com)$,DIRECT
   # PikPak 客户端进程兜底：域名规则漏掉的连接（纯 IP、未知子域）也走网盘下载组
   - PROCESS-NAME,PikPak.exe,网盘下载
   - PROCESS-PATH-REGEX,(?i)\\PikPak\\(DownloadServer|FileHelper|upnp)\.exe$,网盘下载
