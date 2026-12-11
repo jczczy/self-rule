@@ -1,9 +1,31 @@
+// ============================================================
+// Clash Verge Rev 共存版增强版 —— 通用版（上传 GitHub 改名 Script.js，现用/网吧共用）
+// 配对覆写：Merge.yaml / Merge-2026-12-09-ForCyberCafe.yaml
+// 分工：覆写保留全部代码；脚本只过滤信息节点，不接管
+//       proxy-groups / rule-providers / rules。
+// 增强内容（相对 Script-20261211-1049.js）：
+//       1. 过滤日志（console.log，Verge 界面可见）
+//       2. 白名单 keepPattern（默认留空不启用）
+// 三个增强版脚本逻辑完全一致，仅文件头标注不同。
+// 本地落地文件名：profiles\Script.js
+// ============================================================
+
 function main(config, profileName) {
+  // ===== 可调参数 =====
+  // 白名单：名字命中此正则的节点永不删除（留空 = 不启用）。
+  // 例：keepPattern = "官网专线|客服节点"。
+  // 注意：白名单对手写节点、inline payload、策略组引用有效；
+  // provider 节点靠 exclude-filter 过滤，mihomo 的 RE2 正则不支持
+  // “排除关键词但放行某节点”的写法，白名单对 provider 节点无效。
+  var keepPattern = "";
+  var keepRegex = keepPattern ? new RegExp(keepPattern, "i") : null;
+
   var rejectPattern =
     "流量|官网|过期|到期|剩余|套餐|重置|联系|公告|通知|续费|客服|教程|优惠|工单|" +
     "expire|expiry|remaining|traffic|official|website|announcement";
   var rejectRegex = new RegExp(rejectPattern, "i");
   var removed = {};
+  var removedNames = [];
   var groupNames = {};
 
   if (Array.isArray(config["proxy-groups"])) {
@@ -14,11 +36,18 @@ function main(config, profileName) {
     });
   }
 
+  function isInfoNode(name) {
+    if (!name || !rejectRegex.test(name)) return false;
+    if (keepRegex && keepRegex.test(name)) return false;
+    return true;
+  }
+
   function filterNodes(nodes) {
     return nodes.filter(function (proxy) {
       var name = proxy && typeof proxy.name === "string" ? proxy.name : "";
-      if (name && rejectRegex.test(name)) {
+      if (isInfoNode(name)) {
         removed[name] = true;
+        removedNames.push(name);
         return false;
       }
       return true;
@@ -30,8 +59,10 @@ function main(config, profileName) {
     config.proxies = filterNodes(config.proxies);
   }
 
-  // 2. 给每个 proxy-provider 加排除过滤；已有 exclude-filter 用反引号追加，
-  //    这是 mihomo 分隔多条正则的写法，不破坏原有规则
+  // 2. 给每个 proxy-provider 加排除过滤；已有 exclude-filter 用单个反引号追加，
+  //    这是 mihomo 分隔多条正则的写法（源码 strings.Split(excludeFilter, "`")），
+  //    不要改成三个反引号
+  var providerCount = 0;
   var providers = config["proxy-providers"];
   if (providers && typeof providers === "object") {
     Object.keys(providers).forEach(function (key) {
@@ -49,14 +80,16 @@ function main(config, profileName) {
           : "";
       if (!old) {
         provider["exclude-filter"] = "(?i)" + rejectPattern;
+        providerCount++;
       } else if (old.indexOf(rejectPattern) === -1) {
         provider["exclude-filter"] = old + "`(?i)" + rejectPattern;
+        providerCount++;
       }
     });
   }
 
   // 3. 清掉策略组里指向已删节点、或名字命中关键词的显式引用
-  //    组名和 DIRECT/REJECT 等内置项不删
+  //    组名和 DIRECT/REJECT 等内置项优先保留，不删
   var builtins = {
     DIRECT: true,
     REJECT: true,
@@ -72,7 +105,7 @@ function main(config, profileName) {
         if (typeof name !== "string") return true;
         if (groupNames[name] || builtins[name]) return true;
         if (removed[name]) return false;
-        return !rejectRegex.test(name);
+        return !isInfoNode(name);
       });
       // 组被删空且没有其他节点来源时，用 DIRECT 兜底，防止配置加载失败
       if (
@@ -85,6 +118,17 @@ function main(config, profileName) {
         group.proxies = ["DIRECT"];
       }
     });
+  }
+
+  // 4. 日志：在 Verge 界面可查看，确认过滤了什么、有没有误杀
+  console.log(
+    "[信息节点过滤] 订阅: " + (profileName || "(未知)") +
+    " | 删除手写/payload 节点 " + removedNames.length + " 个" +
+    (removedNames.length ? ": " + removedNames.join(", ") : "") +
+    " | 给 " + providerCount + " 个 provider 追加了 exclude-filter"
+  );
+  if (keepRegex) {
+    console.log("[信息节点过滤] 白名单已启用: " + keepPattern + "（对 provider 节点无效）");
   }
 
   return config;
