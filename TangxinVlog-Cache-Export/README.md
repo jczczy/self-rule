@@ -105,7 +105,7 @@ set PKG=com.android.rwls.gqcvst
 3. 窗口依次显示 5 步：连接 → 列出缓存 mp4 → 复制到共享区 → 拉取到电脑 → 列出结果。显示 `Done` 即完成。
 4. 文件在 `%DEST%\tangxin\`，原文件名保留。用播放器打开验证时长完整。
 
-以后每次缓存完新视频，重复本步双击即可。注意脚本每次会重新复制并拉取全部缓存，已导出的建议在应用“我的缓存”里删掉，否则越跑越慢。
+以后每次缓存完新视频，重复本步双击即可。脚本每次复制前会先清空公开区中转文件夹 `/sdcard/Download/tangxin/`，所以应用里已删的缓存不会重复拉取；但应用里现存的缓存每次仍会重新复制和拉取，导出后建议在应用“我的缓存”里删掉，否则越跑越慢。公开区中转文件也可在模拟器文件管理器的 `Download/tangxin` 里手动查看或删除。
 
 ## 手动命令版（不用脚本时）
 
@@ -117,7 +117,7 @@ set PKG=com.android.rwls.gqcvst
 adb.exe connect 127.0.0.1:5555
 adb.exe -s 127.0.0.1:5555 shell su -c id
 adb.exe -s 127.0.0.1:5555 shell "su -c 'ls -lh /data/data/com.android.rwls.gqcvst/app_flutter/m3u8_task/*/*.mp4'"
-adb.exe -s 127.0.0.1:5555 shell "su -c 'mkdir -p /sdcard/Download/tangxin; cp /data/data/com.android.rwls.gqcvst/app_flutter/m3u8_task/*/*.mp4 /sdcard/Download/tangxin/'"
+adb.exe -s 127.0.0.1:5555 shell "su -c 'rm -rf /sdcard/Download/tangxin; mkdir -p /sdcard/Download/tangxin; cp /data/data/com.android.rwls.gqcvst/app_flutter/m3u8_task/*/*.mp4 /sdcard/Download/tangxin/'"
 adb.exe -s 127.0.0.1:5555 pull /sdcard/Download/tangxin "Z:\download\2"
 ```
 
@@ -137,7 +137,7 @@ adb.exe -s 127.0.0.1:5555 pull /sdcard/Download/tangxin "Z:\download\2"
 | `failed to create directory... Invalid argument` | `pull` 目标路径末尾多了反斜杠 |
 | 雷电卡 30% 报“无效的COM接口” | 点弹窗“尝试修正”；仍不行则关闭雷电，把 `%USERPROFILE%\.LdVirtualBox` 重命名为 `.LdVirtualBox.bak` 后以管理员身份重开。不要卸载、不要删实例，缓存数据在虚拟磁盘里 |
 | 登录闪退 | BlueStacks 已知问题，换雷电；雷电里先关 ROOT 再登录，导出时再开 |
-| 作品列表比手机少 | 先核对同一账号/会员、同一安装包；再对比手机直连 vs 模拟器代理出口，临时切直连刷新验证 |
+| 作品列表比手机少 | 先鼠标按住左键上拖加载更多（滚轮不触发分页）；仍少再核对同一账号/会员、同一安装包与直连/代理 |
 
 ## 安全提醒
 

@@ -58,8 +58,10 @@ echo [2/5] List cached mp4 in emulator...
 if errorlevel 1 goto :fail
 
 echo [3/5] Copy to shared storage...
-REM Private dir -> /sdcard/Download/tangxin (adb pull can read /sdcard).
-"%ADB%" -s 127.0.0.1:5555 shell "su -c 'mkdir -p /sdcard/Download/tangxin; cp /data/data/%PKG%/app_flutter/m3u8_task/*/*.mp4 /sdcard/Download/tangxin/'"
+REM Clear the shared staging folder first, otherwise videos deleted
+REM in the app would be pulled again from /sdcard leftovers.
+REM Then private dir -> /sdcard/Download/tangxin (adb pull can read /sdcard).
+"%ADB%" -s 127.0.0.1:5555 shell "su -c 'rm -rf /sdcard/Download/tangxin; mkdir -p /sdcard/Download/tangxin; cp /data/data/%PKG%/app_flutter/m3u8_task/*/*.mp4 /sdcard/Download/tangxin/'"
 if errorlevel 1 goto :fail
 
 echo [4/5] Pull to PC...
