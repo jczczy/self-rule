@@ -1,11 +1,20 @@
 # ============================================================
-# Clash Verge Rev 覆写 —— 现用版 —— 健康检查补齐版
-# 来源：GitHub jczczy/self-rule 的 Merge.yaml
-# 改动：给 21 个缺 url 的 url-test 组补
-#       url: https://www.google.com/generate_204
-#       （与文件内其他自动组一致，插在 type 行之后）
-#       其余内容与原文件逐字一致，含原注释。
-# 上传时覆盖原路径：Merge.yaml
+# Clash Verge Rev 覆写 —— 现用版 —— Verge面板IP 版
+# 文件名: Merge.yaml (根目录现用版)
+# 同步自: Merge/Merge-Verge_Panel_IP-20261213-2148.yaml (2026-12-13)
+# 基底: GitHub jczczy/self-rule 根目录 Merge.yaml 现行版
+#       (含健康检查补齐: 21 个 url-test 组已补 generate_204)
+# 改动: 仅新增, 原有内容零删除零改动, 共 4 处:
+#   1. 代理组「Verge面板IP」(FC2 之后, 首位 DIRECT, 其次节点选择,
+#      中间为节点选择全部成员, 末尾依次 ⚖️ 轮询/⚖️ 散列/漏网之鱼;
+#      图标为自托管定位针 Icon/Verge_Panel_IP.svg)
+#   2. 内联规则集 Verge_Panel_IP (type: inline, 收 Verge 首页
+#      IP 信息面板 6 个查询域名; 同步托管副本见根目录 Verge_Panel_IP.list)
+#   3. rules 首条 RULE-SET,Verge_Panel_IP,Verge面板IP
+#      (面板默认恒显示本机 IP, 组切节点选择则恒显示节点 IP)
+#   4. ipinfo.io / ip-api.com 两条 DIRECT (运营商判定脚本专用)
+# 验证: 2026-12-13 本地实测面板显示正常
+# 追溯: 改动前备份见 Merge/Merge-Before-Verge_Panel_IP-20261212.yaml
 # ============================================================
 
 # 1. 流量嗅探核心配置（核心保留）
@@ -708,6 +717,47 @@ proxy-groups:
       - 美国(负载轮询)
       - DIRECT
 
+  - name: Verge面板IP
+    icon: https://fastly.jsdelivr.net/gh/jczczy/self-rule@main/Icon/Verge_Panel_IP.svg
+    type: select
+    proxies:
+      - DIRECT
+      - 节点选择
+      - 手动切换
+      - 自动选择
+      - 香港节点
+      - 香港(延迟优选)
+      - 香港(故障转移)
+      - 香港(负载轮询)
+      - 香港(负载散列)
+      - 台湾节点
+      - 台湾(延迟优选)
+      - 台湾(故障转移)
+      - 台湾(负载轮询)
+      - 台湾(负载散列)
+      - 狮城节点
+      - 狮城(延迟优选)
+      - 狮城(故障转移)
+      - 狮城(负载轮询)
+      - 狮城(负载散列)
+      - 日本节点
+      - 日本(延迟优选)
+      - 日本(故障转移)
+      - 日本(负载轮询)
+      - 日本(负载散列)
+      - 美国节点
+      - 美国(延迟优选)
+      - 美国(故障转移)
+      - 美国(负载轮询)
+      - 美国(负载散列)
+      - 韩国节点
+      - 韩国(延迟优选)
+      - 韩国(故障转移)
+      - 韩国(负载轮询)
+      - 韩国(负载散列)
+      - ⚖️ 轮询
+      - ⚖️ 散列
+      - 漏网之鱼
   - name: 香港节点
     icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
     include-all: true
@@ -1193,6 +1243,16 @@ proxy-groups:
     lazy: true
 
 rule-providers:
+  Verge_Panel_IP:
+    type: inline
+    behavior: classical
+    payload:
+      - DOMAIN-SUFFIX,ip.sb
+      - DOMAIN-SUFFIX,ipapi.co
+      - DOMAIN-SUFFIX,ipapi.is
+      - DOMAIN-SUFFIX,ipwho.is
+      - DOMAIN,ip.api.skk.moe
+      - DOMAIN-SUFFIX,geojs.io
   GitHub:
     url: https://raw.githubusercontent.com/jczczy/self-rule/main/GitHub.list
     #https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Github.list
@@ -1545,6 +1605,7 @@ rule-providers:
     type: http
 
 rules:
+  - "RULE-SET,Verge_Panel_IP,Verge面板IP"  # Verge IP信息面板6个查询域名统一走Verge面板IP组
 # 优先匹配局域网和私有IP，强制直连
   - GEOIP,LAN,DIRECT
   - IP-CIDR,113.29.230.78/32,DIRECT  # 把这个具体的 IP 锁死在最顶部直连
@@ -1555,6 +1616,8 @@ rules:
   - DOMAIN-SUFFIX,speedtest.cn,DIRECT
   - DOMAIN-SUFFIX,ip138.com,DIRECT
   - DOMAIN-SUFFIX,ip.sb,DIRECT
+  - DOMAIN,ipinfo.io,DIRECT  # IspAutoSwitch脚本HTTPS主查询直连
+  - DOMAIN,ip-api.com,DIRECT  # IspAutoSwitch脚本备用直连（HTTP明文）
   # --------------------------------------------------
   # 1. 最高优先级：测速与 DNS 泄漏检测规则
   # --------------------------------------------------
