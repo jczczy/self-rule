@@ -1,0 +1,46 @@
+# NAME: Verge_Panel_IP
+# DESC: Clash Verge Rev 首页「IP 信息」面板的查询域名规则集, Clash classical 格式
+# DOMAIN: 1
+# DOMAIN-KEYWORD: 0
+# DOMAIN-SUFFIX: 5
+# IP-ASN: 0
+# IP-CIDR: 0
+# TOTAL: 6
+# UPDATED: 2026-12-13
+# 说明: Verge 首页 IP 信息卡片每次刷新时, 从下面 6 个查询服务中随机抽 1 个,
+#       请求强制走本地 mixed 端口, 由 mihomo 规则决定直连还是走节点
+# 说明: 以前 6 个域名散落在各条规则里, 面板时而显示本机 IP、时而显示节点 IP;
+#       本规则集把 6 个域名统一收进来, 在 Merge 里用一条规则指向「Verge面板IP」代理组:
+#         - "RULE-SET,Verge_Panel_IP,Verge面板IP"
+#       该规则须排在 rules 前部, 至少排在 DOMAIN-SUFFIX,ip.sb,DIRECT 之前,
+#       否则 ip.sb 会被直连规则先截走, 不进 Verge面板IP 组
+# 说明: Verge面板IP 组首位是 DIRECT, 默认面板恒显示本机裸连 IP;
+#       想看节点出口 IP, 把该组切到「节点选择」即可
+# 说明: DNS 方面已核实: 这 6 个域名不在 fake-ip-filter 名单里, 规则纯域名匹配不触发解析;
+#       组走代理时解析经国外 DoH 走节点, 组切 DIRECT 时解析走国内 DoH (阿里/腾讯),
+#       运营商看不到查询内容, 无 DNS 泄露
+# 说明: Merge 里现用 type: inline 内嵌版 (条目直接写在 Merge 的 payload 里),
+#       本 list 是同步托管在 GitHub 的副本, 供查阅和备份;
+#       两处内容须保持一致, 改一处记得同步另一处, 改本文件不会自动改变 Merge 的内嵌条目
+# 说明: 6 个服务名单来自 Verge 源码 src/services/api.ts 的 IP_CHECK_SERVICES,
+#       仓库 PRIVACY.md 亦列同一份名单; 以后 Verge 若增删查询服务, 改本文件即可,
+#       并同步更新 Merge 里的 inline payload
+# 来源: https://github.com/clash-verge-rev/clash-verge-rev
+#
+# ==================================================
+# Verge IP 信息面板 6 个查询服务
+# ==================================================
+# 服务地址 https://api.ip.sb/geoip
+DOMAIN-SUFFIX,ip.sb
+# 服务地址 https://ipapi.co/json
+DOMAIN-SUFFIX,ipapi.co
+# 服务地址 https://api.ipapi.is/
+DOMAIN-SUFFIX,ipapi.is
+# 服务地址 https://ipwho.is/
+DOMAIN-SUFFIX,ipwho.is
+# 服务地址 https://ip.api.skk.moe/cf-geoip
+# skk.moe 是 Sukka 的域名, 下面还有其他服务, 故用 DOMAIN 精确匹配单个主机名,
+# 不用 DOMAIN-SUFFIX 把整个 skk.moe 都圈进来
+DOMAIN,ip.api.skk.moe
+# 服务地址 https://get.geojs.io/v1/ip/geo.json
+DOMAIN-SUFFIX,geojs.io
