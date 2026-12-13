@@ -1,7 +1,8 @@
 # ============================================================
 # Clash Verge Rev 覆写 —— 现用版 —— Verge面板IP 版
 # 文件名: Merge.yaml (根目录现用版)
-# 同步自: Merge/Merge-Verge_Panel_IP-20261213-2148.yaml (2026-12-13)
+# 对应版本: 与 Merge/Merge-Verge_Panel_IP-20261213-2148.yaml
+#           配置完全一致, 仅本文件头标注不同 (2026-12-13 同步)
 # 基底: GitHub jczczy/self-rule 根目录 Merge.yaml 现行版
 #       (含健康检查补齐: 21 个 url-test 组已补 generate_204)
 # 改动: 仅新增, 原有内容零删除零改动, 共 4 处:
