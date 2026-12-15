@@ -1,0 +1,25 @@
+#!name=YouTube去广告v3（后台优先）
+#!desc=基于 chiypa Shadowrocket 适配版（源自 Maasea/sgmodule，Apache-2.0），后台熄屏播放优先。
+#!url = https://raw.githubusercontent.com/jczczy/self-rule/main/Module/YouTubeAd-v3.sgmodule
+#!author=Maasea; configuration adaptation maintained by chiypa
+# 改动点：全局 UDP443 REJECT 收窄为仅 googlevideo.com 与 youtubei.googleapis.com 两条限定规则，不误伤其他 App 的 QUIC；其余脚本/MITM/规则原样保留，脚本 URL 未改。
+# 注意：initplayback 的 ack 请求会经脚本发往作者 Worker（Maasea youtube.request.js 行为）。
+# Original: https://github.com/chiypa/youtube-shadowrocket / https://github.com/Maasea/sgmodule
+
+[Rule]
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,googlevideo.com)),REJECT-NO-DROP
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,youtubei.googleapis.com)),REJECT-NO-DROP
+DOMAIN,ad.doubleclick.net,REJECT
+DOMAIN,googleads.g.doubleclick.net,REJECT
+DOMAIN,pagead2.googlesyndication.com,REJECT
+DOMAIN,ade.googlesyndication.com,REJECT
+DOMAIN,tpc.googlesyndication.com,REJECT
+[Script]
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js,argument="{"captionLang":"off","blockUpload":true,"blockImmersive":true,"blockShorts":false,"debug":false}"
+
+youtube.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback\?(?:[^&]+&)*ack(?:=[^&]*)?(?:&.*)?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js,argument="{"captionLang":"off"}"
+
+youtube.request.log_event = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
+
+[MITM]
+hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com
