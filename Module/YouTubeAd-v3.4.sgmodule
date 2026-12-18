@@ -1,0 +1,23 @@
+#!name=YouTube去广告v3.4（单开无Worker版）
+#!desc=基于 v3.3，ack 与 log_event 换 Le5252 无 Worker 版脚本：ack 回空响应、不删 key、不连 Maasea 服务器。目标单独开启达到 v3.2+fmz200 组合效果，熄屏待实测。
+#!url = https://raw.githubusercontent.com/jczczy/self-rule/main/Module/YouTubeAd-v3.4.sgmodule
+#!author=Maasea; configuration adaptation maintained by chiypa
+# 改动点（相对 v3.3）：ack 与 log_event 脚本换 Le5252 youtube.request.no-worker.js（上游 Maasea 脚本删 Worker 重定向版，ack 回空、不删 key）。规则与 response 脚本同 v3.3。来源 https://github.com/Le5252/youtube-shadowrocket-no-worker
+# 注意：不连 Maasea 服务器。单独开启测试，v3.2/v3.3/fmz200 须关。
+
+[Rule]
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,googlevideo.com)),REJECT-NO-DROP
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,youtubei.googleapis.com)),REJECT-NO-DROP
+DOMAIN,ads.youtube.com,REJECT
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,doubleclick.com,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+[Script]
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js,argument="{\"captionLang\":\"off\",\"blockUpload\":true,\"blockImmersive\":true,\"blockShorts\":false,\"debug\":false}"
+
+youtube.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback\?(?:[^&]+&)*ack(?:=[^&]*)?(?:&.*)?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://youtube-no-worker.style02346885.workers.dev/youtube.request.no-worker.js,argument="{\"captionLang\":\"off\"}"
+
+youtube.request.log_event = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://youtube-no-worker.style02346885.workers.dev/youtube.request.no-worker.js
+
+[MITM]
+hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com
