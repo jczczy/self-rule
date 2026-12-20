@@ -1,11 +1,11 @@
 # NAME: Custom-AdBlock
 # AUTHOR: JC
 # REPO: https://github.com/jczczy/self-rule
-# UPDATED: 2026-12-02 16:10
+# UPDATED: 2026-12-20 15:53
 # DESCRIPTION: 自用广告拦截表
 # DOMAIN: 220
 # DOMAIN-KEYWORD: 34
-# DOMAIN-SUFFIX: 369
+# DOMAIN-SUFFIX: 371
 # IP-CIDR: 5
 # IP-CIDR6: 1
 # TOTAL: 629
@@ -693,3 +693,6 @@ DOMAIN-SUFFIX,yollamedia.com
 #DOMAIN,fg.knlk2md.cn
 # tg.gtlpaj.com — 被 DOMAIN-SUFFIX,gtlpaj.com 覆盖
 #DOMAIN,tg.gtlpaj.com
+# misskon 弹窗广告 2026-12-20
+DOMAIN-SUFFIX,entrywarden.com
+DOMAIN-SUFFIX,ogsbfuagpzi.de
