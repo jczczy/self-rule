@@ -203,6 +203,7 @@ DOMAIN-SUFFIX,ollama.com
 DOMAIN-SUFFIX,openclaw.ai
 DOMAIN-SUFFIX,openrouter.ai
 DOMAIN-SUFFIX,replicate.com
+DOMAIN-SUFFIX,airtap.ai
 
 # > Other AI Services (Kimi, Minimax, Poe, Character.AI, Coze, Manus 等)
 DOMAIN-SUFFIX,character.ai
@@ -245,4 +246,3 @@ IP-CIDR,104.18.7.192/32,no-resolve
 IP-CIDR,24.199.123.28/32,no-resolve
 IP-CIDR,64.23.132.171/32,no-resolve
 IP-ASN,20473,no-resolve
-DOMAIN-SUFFIX,airtap.ai
